@@ -304,11 +304,14 @@ function initPinnedStage() {
 
 /* ─── 6. GALLERY — horizontal pinned scrub ────────────────────────────────── */
 function initGallery() {
-  const wrap  = document.querySelector('.cs-gallery-wrap');
-  if (!wrap || reduce) return;
+  if (reduce) return;
   // On mobile, CSS shows the gallery as a stacked column. Skip the
   // horizontal-scrub pin animation so it doesn't fight that layout.
   if (window.innerWidth <= 900) return;
+  $$('.cs-gallery-wrap').forEach(initGallerySection);
+}
+
+function initGallerySection(wrap) {
   const track = wrap.querySelector('.cs-gallery-track');
   if (!track) return;
 

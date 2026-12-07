@@ -1059,6 +1059,90 @@ a.cs-info-link:focus-visible {
   .cs-gallery-item  { flex: 1 1 auto; max-width: none; }
 }
 
+/* Full-page mobile mockups keep the same readable phone width. */
+.cs-hifi { overflow: hidden; }
+.cs-hifi-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+.cs-hifi-heading .cs-section-title { margin-bottom: 0; }
+.cs-hifi-hint {
+  max-width: 19rem;
+  margin: 0 0 .35rem;
+  font-family: var(--ff-sans);
+  font-size: .95rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.cs-hifi-track {
+  display: flex;
+  gap: clamp(1.5rem, 2.5vw, 3rem);
+  overflow-x: auto;
+  padding: 1rem 0 1.5rem;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: var(--olive) transparent;
+}
+.cs-hifi-item {
+  flex: 0 0 clamp(280px, 26vw, 360px);
+  min-width: 0;
+  margin: 0;
+  scroll-snap-align: start;
+}
+.cs-hifi-screen {
+  width: 100%;
+  aspect-ratio: 390 / 844;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 18px;
+  background: #fbfaf7;
+  box-shadow: 0 8px 28px rgba(0,0,0,.08);
+  scrollbar-width: thin;
+  scrollbar-color: #b9b7af transparent;
+}
+.cs-hifi-screen:focus-visible {
+  outline: 2px solid var(--olive);
+  outline-offset: 5px;
+}
+.cs-hifi-screen img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.cs-hifi-caption {
+  padding-top: 1.25rem;
+  font-family: var(--ff-sans);
+  font-size: .72rem;
+  line-height: 1.5;
+}
+.cs-hifi-caption > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .14em;
+}
+.cs-hifi-caption > div span:first-child { color: var(--olive-deep); }
+.cs-hifi-caption a {
+  display: inline-block;
+  margin-top: .65rem;
+  color: var(--olive);
+  text-underline-offset: .25em;
+}
+@media (min-width: 2200px) {
+  .cs-hifi-track { justify-content: center; gap: 2rem; }
+  .cs-hifi-item { flex-basis: 320px; }
+}
+@media (max-width: 900px) {
+  .cs-hifi-heading { display: block; margin-bottom: 1.5rem; }
+  .cs-hifi-hint { margin-top: 1rem; }
+  .cs-hifi-item { flex-basis: min(78vw, 340px); }
+}
+
 /* ─── MARQUEE LABEL (for project facts band) ─────────────────────────────── */
 .cs-marquee {
   background: var(--olive-deep);
