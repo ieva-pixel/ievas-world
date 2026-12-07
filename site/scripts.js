@@ -13,7 +13,7 @@
 const PROJECTS = [
   {
     num: '01', total: '04',
-    eyebrow: '2022–2025 · Lead UX/UI · PwC Switzerland',
+    eyebrow: '2022 to 2025 · Lead UX/UI · PwC Switzerland',
     title:   'PwC Bridge',
     desc:    "Designing a custom workspace that gave PwC Switzerland's teams everything they needed in one easy-to-use place.",
     bg:      'linear-gradient(135deg,#1e2c0e 0%,#2c3d12 100%)',
@@ -23,7 +23,7 @@ const PROJECTS = [
   },
   {
     num: '02', total: '04',
-    eyebrow: '2025 – 2026 · UX/UI · Personal',
+    eyebrow: '2025 to 2026 · UX/UI · Personal',
     title:   'Hey Honey',
     desc:    'A mobile-first marketplace where people can discover local honey, buy directly from beekeepers, set up subscriptions and send gifts.',
     bg:      'linear-gradient(135deg,#2e2208 0%,#4a3810 100%)',

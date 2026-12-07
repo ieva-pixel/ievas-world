@@ -13,23 +13,24 @@
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Ieva's World" />
   <meta property="og:url" content="https://ievasworld.com/work/hey-honey/" />
-  <meta property="og:title" content="Hey Honey — case study by Ieva Kirdaikytė" />
+  <meta property="og:title" content="Hey Honey, case study by Ieva Kirdaikytė" />
   <meta property="og:description" content="A curated mobile-first marketplace for high-quality, locally produced honey. Research, IA, and design system in progress." />
   <meta property="og:image" content="https://ievasworld.com/work/hey-honey/hero-meadow.jpg" />
   <meta property="og:image:alt" content="Hey Honey mobile shopping screen on a phone in a wildflower meadow" />
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Hey Honey — case study by Ieva Kirdaikytė" />
+  <meta name="twitter:title" content="Hey Honey, case study by Ieva Kirdaikytė" />
   <meta name="twitter:description" content="A curated mobile-first marketplace for high-quality, locally produced honey. Research, IA, and design system in progress." />
   <meta name="twitter:image" content="https://ievasworld.com/work/hey-honey/hero-meadow.jpg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../../styles.css?v=20261207-preview" />
-  <link rel="stylesheet" href="../case-study.css?v=20261207-preview" />
+  <link rel="stylesheet" href="../../styles.css?v=20261207-honey-review" />
+  <link rel="stylesheet" href="../case-study.css?v=20261207-honey-review" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="design-decisions.css?v=2" />
 </head>
 <body class="cs-body" style="--cs-accent:#C8A84B;--cs-tint:#2e2208;">
 
@@ -80,7 +81,7 @@
       <div class="cs-hero-info cs-hero-info--5col">
         <div>
           <span class="cs-info-label">Year</span>
-          <span class="cs-info-value">2025 – 2026</span>
+          <span class="cs-info-value">2025 to 2026</span>
         </div>
         <div>
           <span class="cs-info-label">Role</span>
@@ -206,6 +207,7 @@
     </section>
 
     <!-- ═══ RESEARCH PINNED SCROLLY ═══ -->
+    <span id="research" style="display:block;scroll-margin-top:100px"></span>
     <div class="cs-pin-wrap" style="height:400vh">
       <div class="cs-pin-stage">
         <div class="cs-pin-text">
@@ -246,19 +248,19 @@
         <div class="cs-pin-visual">
           <div class="cs-pin-frames">
             <div class="cs-pin-frame cs-pin-frame-matrix">
-              <img src="research-planning.jpg" alt="Research planning · four-week study timeline" class="cs-pin-img cs-pin-img-contain cs-pin-img-zoom" />
+              <img src="research-planning-clean.png" alt="Research planning · four-week study timeline" class="cs-pin-img cs-pin-img-contain cs-pin-img-zoom" />
             </div>
             <div class="cs-pin-frame cs-pin-frame-matrix">
-              <img src="research-questions.jpg" alt="Research questions · interview vs. survey design" class="cs-pin-img cs-pin-img-contain cs-pin-img-zoom" />
+              <img src="research-questions-clean.png" alt="Research questions · interview vs. survey design" class="cs-pin-img cs-pin-img-contain cs-pin-img-zoom" />
             </div>
             <div class="cs-pin-frame cs-pin-frame-matrix">
-              <img src="research-insights-1.jpg" alt="Interview & survey insights · buying habits and decision drivers" class="cs-pin-img cs-pin-img-contain cs-pin-img-zoom" />
+              <img src="research-insights-1-clean.png" alt="Interview & survey insights · buying habits and decision drivers" class="cs-pin-img cs-pin-img-contain cs-pin-img-zoom" />
             </div>
             <div class="cs-pin-frame cs-pin-frame-matrix">
-              <img src="research-insights-2.jpg" alt="Local sourcing & gifting · quality preferences and gift behaviour" class="cs-pin-img cs-pin-img-contain cs-pin-img-zoom" />
+              <img src="research-insights-2-clean.png" alt="Local sourcing & gifting · quality preferences and gift behaviour" class="cs-pin-img cs-pin-img-contain cs-pin-img-zoom" />
             </div>
             <div class="cs-pin-frame cs-pin-frame-matrix">
-              <img src="research-insights-3.jpg" alt="Subscriptions & synthesis · flexibility, pain points and opportunities" class="cs-pin-img cs-pin-img-contain cs-pin-img-zoom" />
+              <img src="research-insights-3-clean.png" alt="Subscriptions & synthesis · flexibility, pain points and opportunities" class="cs-pin-img cs-pin-img-contain cs-pin-img-zoom" />
             </div>
           </div>
         </div>
@@ -327,7 +329,7 @@
             <a href="Hifi%20mockups/Home.png" target="_blank" rel="noopener" aria-label="View full home screen">View full screen <span aria-hidden="true">↗</span></a>
           </figcaption>
         </figure>
-        <figure class="cs-hifi-item">
+        <figure class="cs-hifi-item cs-hifi-item--noted" id="shop-design-notes">
           <div class="cs-hifi-screen" tabindex="0" role="region" aria-label="Shop mockup, scroll to explore the full screen">
             <img src="Hifi%20mockups/Shop.png" alt="Hey Honey shop screen with the honey and gifts catalogue" width="1170" height="6225" loading="lazy" decoding="async" />
           </div>
@@ -335,8 +337,17 @@
             <div><span>Shop</span><span>02 / 05</span></div>
             <a href="Hifi%20mockups/Shop.png" target="_blank" rel="noopener" aria-label="View full shop screen">View full screen <span aria-hidden="true">↗</span></a>
           </figcaption>
+          <aside class="cs-hifi-note" aria-labelledby="shop-design-notes-title">
+            <div class="cs-hifi-note-eyebrow">Design decision</div>
+            <h3 id="shop-design-notes-title">Finding local honey</h3>
+            <dl>
+              <dt>User problem</dt><dd>Buyers wanted local honey but often chose supermarkets because they were easier to access.</dd>
+              <dt>Why this approach</dt><dd>Search, category shortcuts and a two-column catalogue make products easier to find and compare by flavour, price and size.</dd>
+              <dt>Trade-off</dt><dd>Quick add speeds up familiar purchases, but buyers need the product page to learn more about the honey and its producer.</dd>
+            </dl>
+          </aside>
         </figure>
-        <figure class="cs-hifi-item">
+        <figure class="cs-hifi-item cs-hifi-item--noted" id="product-design-notes">
           <div class="cs-hifi-screen" tabindex="0" role="region" aria-label="Product mockup, scroll to explore the full screen">
             <img src="Hifi%20mockups/Product.png" alt="Hey Honey product screen with jar sizes and subscription options" width="1170" height="4911" loading="lazy" decoding="async" />
           </div>
@@ -344,6 +355,15 @@
             <div><span>Product</span><span>03 / 05</span></div>
             <a href="Hifi%20mockups/Product.png" target="_blank" rel="noopener" aria-label="View full product screen">View full screen <span aria-hidden="true">↗</span></a>
           </figcaption>
+          <aside class="cs-hifi-note" aria-labelledby="product-design-notes-title">
+            <div class="cs-hifi-note-eyebrow">Design decision</div>
+            <h3 id="product-design-notes-title">Flexibility before commitment</h3>
+            <dl>
+              <dt>User problem</dt><dd>Seven of ten survey respondents would consider a flexible, transparent subscription. Interviewees also worried about rigid plans and hidden fees.</dd>
+              <dt>Why this approach</dt><dd>Delivery intervals, per-delivery pricing and visible skip or cancel terms make flexibility part of the purchase decision.</dd>
+              <dt>Trade-off</dt><dd>A subscription is selected by default, so the recurring charge and one-time alternative must stay clear.</dd>
+            </dl>
+          </aside>
         </figure>
         <figure class="cs-hifi-item">
           <div class="cs-hifi-screen" tabindex="0" role="region" aria-label="Cart mockup, scroll to explore the full screen">
@@ -354,7 +374,7 @@
             <a href="Hifi%20mockups/Cart.png" target="_blank" rel="noopener" aria-label="View full cart screen">View full screen <span aria-hidden="true">↗</span></a>
           </figcaption>
         </figure>
-        <figure class="cs-hifi-item">
+        <figure class="cs-hifi-item cs-hifi-item--noted" id="checkout-design-notes">
           <div class="cs-hifi-screen" tabindex="0" role="region" aria-label="Checkout mockup, scroll to explore the full screen">
             <img src="Hifi%20mockups/Checkout.png" alt="Hey Honey checkout screen with contact, delivery, payment and order summary" width="1170" height="6979" loading="lazy" decoding="async" />
           </div>
@@ -362,11 +382,20 @@
             <div><span>Checkout</span><span>05 / 05</span></div>
             <a href="Hifi%20mockups/Checkout.png" target="_blank" rel="noopener" aria-label="View full checkout screen">View full screen <span aria-hidden="true">↗</span></a>
           </figcaption>
+          <aside class="cs-hifi-note" aria-labelledby="checkout-design-notes-title">
+            <div class="cs-hifi-note-eyebrow">Design decision</div>
+            <h3 id="checkout-design-notes-title">A clear path to purchase</h3>
+            <dl>
+              <dt>User problem</dt><dd>First-time buyers need to complete an order without creating an account or losing track of the total.</dd>
+              <dt>Why this approach</dt><dd>Guest checkout, grouped contact, delivery and payment fields, and an expandable order summary keep the information in one place.</dd>
+              <dt>Trade-off</dt><dd>One page avoids moving between steps but requires more scrolling on mobile. Clear section headings help buyers find and review each part.</dd>
+            </dl>
+          </aside>
         </figure>
       </div>
     </section>
 
-    <!-- ═══ VISUAL DIRECTION ═══ (hidden — final designs not ready yet; kept in source for future use) -->
+    <!-- ═══ VISUAL DIRECTION ═══ (hidden, final designs not ready yet; kept in source for future use) -->
     <!--
     <section class="cs-section">
       <div class="cs-cols cs-cols-flip">
@@ -418,28 +447,17 @@
       </div>
     </section>
 
-    <!-- ═══ INFORMATION ARCHITECTURE ═══ -->
-    <section class="cs-section">
+    <!-- ═══ REFLECTION ═══ -->
+    <section class="cs-section" id="reflection" aria-labelledby="reflection-title">
       <div class="cs-cols">
         <div>
-          <div class="cs-eyebrow">Information architecture</div>
-          <h2 class="cs-section-title">Keeping pages within easy reach.</h2>
+          <div class="cs-eyebrow">Reflection</div>
+          <h2 class="cs-section-title" id="reflection-title">Convenience and control came first.</h2>
         </div>
         <div class="cs-body cs-fade cs-col-center">
-          <p>
-            The site has five main sections: <strong>Shop, Subscriptions, Gifts, Profile and About</strong>, with no more than three levels of navigation. Help and FAQs are available in the footer.
-          </p>
-          <p>
-            Mobile navigation focuses on the main tasks through a top tab bar. On desktop, dropdown menus and links between related pages give buyers more ways to find honey.
-          </p>
-        </div>
-      </div>
-
-      <div class="cs-fade" style="margin-top: 4rem;">
-        <div class="cs-img-reveal">
-          <div class="cs-img-slot cs-img-wide cs-img-mockup" style="background: var(--cream);">
-            <img src="information-architecture-hifi.png" alt="Hey Honey information architecture: five main sections with support and FAQs in the footer" width="1704" height="923" decoding="async" />
-          </div>
+          <p><strong>What I learned.</strong> Wanting local honey was not enough to change buying habits. Buyers still needed an easy way to find it, understand its origin and feel in control of a subscription.</p>
+          <p><strong>What I would test next.</strong> Product discovery, understanding one-time and recurring prices, changing delivery intervals and completing guest checkout. I would pay particular attention to whether the preselected subscription causes confusion.</p>
+          <p><strong>What I would improve.</strong> I would use those findings to refine filters, make delivery costs and recurring terms clear earlier, and simplify subscription management.</p>
         </div>
       </div>
     </section>
@@ -463,6 +481,6 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="../case-study.js?v=20261207-preview" defer></script>
+  <script src="../case-study.js?v=20261207-honey-review" defer></script>
 </body>
 </html>
