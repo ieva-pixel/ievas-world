@@ -29,7 +29,7 @@ const PROJECTS = [
     bg:      'linear-gradient(135deg,#2e2208 0%,#4a3810 100%)',
     accent:  '#C8A84B',
     href:    'work/hey-honey/',
-    image:   'work/hey-honey/hero-meadow-landscape.png',
+    image:   'work/hey-honey/hero-meadow-hifi.png',
   },
   {
     num: '03', total: '04',
