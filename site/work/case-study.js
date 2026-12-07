@@ -41,9 +41,6 @@ function playEntry() {
     .from('.cs-back, #logo, #location', {
       opacity: 0, duration: 0.6, ease: 'power2.out', stagger: 0.06,
     }, 0.6)
-    .from('.cs-hero-visual', {
-      yPercent: 8, opacity: 0, duration: 1, ease: 'expo.out',
-    }, 0.85)
 ;
   return tl;
 }
@@ -533,7 +530,7 @@ window.addEventListener('DOMContentLoaded', () => {
   requestAnimationFrame(() => {
     animateSectionTitles();
     animateFadeUps();
-    animateImageReveals();
+    // Images render directly, without a scroll-driven cover.
     initPinnedStage();
     initGallery();
     initNext();

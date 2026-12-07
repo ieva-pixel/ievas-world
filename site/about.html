@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=35" />
+  <link rel="stylesheet" href="styles.css?v=20261207-preview" />
 
   <style>
     /* ─── About page-specific styles ───────────────────────────────────── */
@@ -291,7 +291,7 @@
       opacity: var(--card-opacity);
       transform: translate(-50%, -50%) translate(var(--card-x), var(--card-y)) rotate(var(--card-rotate)) scale(var(--card-scale));
       transform-origin: 50% 100%;
-      transition: opacity 180ms linear, transform 180ms var(--ease-out, ease), filter 180ms linear;
+      transition: none;
       will-change: transform, opacity;
     }
     .about-fact:nth-child(1) { --card-accent: #9eac7c; }
@@ -452,7 +452,71 @@
       .about-facts-track { position: relative; display: grid; gap: 1rem; pointer-events: auto; }
       .about-fact { position: relative; top: auto; left: auto; width: 100%; min-height: 20rem; transform: none; opacity: 1; }
     }
+    /* Continuous light surface outside the retained testimonial section. */
+    .about-hero, .about-facts-transition, .about-facts,
+    .about-contact-transition, .about-contact { background: #f5f5f2; }
+    /* Preview typography and soft background, matching the homepage. */
+    .about-contact-transition, .about-contact { background: #f5f5f2; color: #213b32; }
+    .about-contact-heading, .about-contact-sub { color: #213b32; }
+    .about-contact .eyebrow-light { color: #52675e; opacity: 1; }
+    .about-contact .pill-light { color: #213b32; border-color: #81958a; }
+    .about-contact .pill-light:hover { color: white; background: #213b32; }
+    .about-footer-base { border-color: rgba(33,59,50,.2); color: #52675e; }
+    .about-fact p, .about-quotes-grid .testimonial-text { font-style: normal; }
+
+    .about-hero { background: #f5f5f2; }
+    .about-headline, .about-highlights h2, .about-facts h2, .about-contact-heading,
+    .about-contact-sub, .about-main h1, .about-main h2, .about-main h3 {
+      font-family: var(--ff-sans); font-style: normal; font-weight: 500; letter-spacing: -.045em;
+    }
+    .about-body #location { top: 2.35rem; right: 2rem; bottom: auto; left: auto; }
+    /* Align the introduction and story on the same centered page grid. */
+    .about-hero { width: 100%; max-width: 1800px; margin: 0 auto; }
+    .about-hero::before, .about-bio-section::before, .about-highlights::before { content: none; }
+    .about-headline { font-size: clamp(3.5rem, 8vw, 8.5rem); line-height: 1.04; overflow-wrap: anywhere; }
+    .about-bio-section { padding-top: 4rem; }
+    .about-bio-body p { max-width: 64ch; }
+    @media (max-width: 639px) {
+      .about-hero { min-height: 60vh; padding-top: 8rem; }
+      .about-bio-section { padding-top: 3rem; }
+      .about-headline { font-size: clamp(3.2rem, 11vw, 5rem); }
+    }
+    /* Restore a continuous grid and a shared, softly colored background. */
+    .about-main { background: radial-gradient(ellipse at 85% 7%, rgba(215,219,247,.72), transparent 33%), radial-gradient(ellipse at 10% 42%, rgba(214,234,224,.65), transparent 34%), #f7f6f1; }
+    .about-hero, .about-bio-section, .about-highlights, .about-facts-transition, .about-facts, .about-contact-transition, .about-contact { background: transparent; }
+    .about-hero::before, .about-bio-section::before, .about-highlights::before { content: ''; }
+    /* Personal cards: a fan that opens into an orderly row as you scroll. */
+    .about-facts-transition { height: 500vh; }
+    .about-facts::before { display: none; }
+    .about-fact {
+      top: 56%; width: clamp(210px, 24vw, 320px); min-height: 0;
+      height: clamp(300px, 45vh, 440px); padding: 1.6rem;
+      border: 1px solid rgba(255,255,255,.65); border-radius: 1rem;
+      box-shadow: 0 18px 36px rgba(43,60,53,.16);
+      justify-content: flex-start; color: #193b37;
+      background: linear-gradient(145deg, var(--card-start), var(--card-end));
+      overflow: hidden;
+    }
+    .about-fact:nth-child(1) { --card-start:#e1e5fa; --card-end:#fbeccf; }
+    .about-fact:nth-child(2) { --card-start:#f7c5c5; --card-end:#f9e4cb; }
+    .about-fact:nth-child(3) { --card-start:#eef5d7; --card-end:#f2df94; }
+    .about-fact:nth-child(4) { --card-start:#e2e6f9; --card-end:#c9e9e5; }
+    .about-fact:nth-child(5) { --card-start:#d5f0ed; --card-end:#a6ddca; }
+    .about-fact::before { inset: .5rem; width: auto; aspect-ratio: auto; border-radius: .65rem; background: none; border: 1px solid rgba(255,255,255,.6); }
+    .about-fact::after { bottom: 3.4rem; right: 1.4rem; font-size: clamp(4rem, 7vw, 6rem); color: rgba(255,255,255,.33); }
+    .about-fact .fact-number { position: absolute; top: 1.3rem; right: 1.3rem; color: rgba(25,59,55,.55); width: auto; line-height: 1; }
+    .about-fact .eyebrow { position: relative; z-index: 1; color: #31534d; opacity: .75; margin: 0 1.6rem 1rem 0; font-size: .57rem; }
+    .about-fact p { font-family: var(--ff-sans); font-size: clamp(1.15rem, 1.75vw, 1.55rem); font-weight: 600; line-height: 1.12; letter-spacing: -.04em; max-width: none; margin: 0; color: #193b37; }
+    .about-fact .fact-detail { margin: auto 0 0; font-size: .7rem; line-height: 1.4; max-width: 22ch; color: #31534d; }
+    @media (max-width: 900px), (prefers-reduced-motion: reduce) {
+      .about-facts-transition { height: auto; overflow: visible; }
+      .about-facts-transition .about-facts { min-height: 0; position: relative; padding: 6rem var(--page-gutter); }
+      .about-facts-intro { position: relative; top: auto; left: auto; transform: none; width: auto; margin-bottom: 3rem; }
+      .about-facts-track { position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; pointer-events: auto; }
+      .about-fact { position: relative; top: auto; left: auto; width: 100%; height: 320px; min-height: 0; transform: none; opacity: 1; }
+    }
   </style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 </head>
 <body class="about-body">
 
@@ -630,6 +694,10 @@
 
       const clamp = (value) => Math.max(0, Math.min(1, value));
       const updateFactDeck = () => {
+        if (window.innerWidth <= 900 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          factCards.forEach(card => { card.removeAttribute('style'); card.removeAttribute('aria-hidden'); });
+          return;
+        }
         const scrollLength = Math.max(1, factsTransition.offsetHeight - window.innerHeight);
         const deckProgress = clamp(-factsTransition.getBoundingClientRect().top / scrollLength);
         const currentCard = deckProgress * (factCards.length - 1);
@@ -638,8 +706,8 @@
           const offset = index - currentCard;
           const ahead = Math.max(0, offset);
           const behind = Math.max(0, -offset);
-          const x = ahead * 13 - behind * 19;
-          const y = ahead * ahead * 7 + behind * 4;
+          const x = ahead * 10 - behind * 15;
+          const y = ahead * ahead * 5 + behind * 3;
           const rotate = ahead * 8 - behind * 10;
           const scale = Math.max(0.74, 1 - ahead * 0.11 - behind * 0.16);
           const opacity = Math.max(0, 1 - ahead * 0.19 - behind * 0.42);
@@ -650,7 +718,7 @@
           card.style.setProperty('--card-scale', scale.toFixed(3));
           card.style.setProperty('--card-opacity', opacity.toFixed(3));
           card.style.zIndex = String(Math.round(20 - Math.abs(offset) * 5));
-          card.style.filter = `blur(${(Math.abs(offset) * 0.7).toFixed(2)}px)`;
+          card.style.filter = 'none';
           card.setAttribute('aria-hidden', String(Math.abs(offset) > 1.1));
         });
       };
@@ -674,26 +742,35 @@
         const contactIn = easeFor(contactTransition);
 
         highlights.style.opacity = String(1 - factsIn * 0.15);
-        highlights.style.filter = `blur(${(factsIn * 3).toFixed(1)}px)`;
+        highlights.style.filter = 'none';
         highlights.style.transform = `scale(${(1 - factsIn * 0.015).toFixed(3)})`;
 
         facts.style.opacity = String(factsIn * (1 - quotesIn * 0.15));
-        facts.style.filter = `blur(${(((1 - factsIn) + quotesIn) * 4).toFixed(1)}px)`;
-        facts.style.transform = `translateY(${((1 - factsIn) * 20 - quotesIn * 14).toFixed(1)}px) scale(${(1 - quotesIn * 0.015).toFixed(3)})`;
+        facts.style.filter = 'none';
+        facts.style.transform = 'none';
 
         quotes.style.opacity = String(quotesIn * (1 - contactIn * 0.15));
-        quotes.style.filter = `blur(${(((1 - quotesIn) + contactIn) * 4).toFixed(1)}px)`;
+        quotes.style.filter = 'none';
         quotes.style.transform = `translateY(${((1 - quotesIn) * 20 - contactIn * 14).toFixed(1)}px)`;
 
         contact.style.opacity = String(contactIn);
-        contact.style.filter = `blur(${((1 - contactIn) * 4).toFixed(1)}px)`;
+        contact.style.filter = 'none';
         contact.style.transform = `translateY(${((1 - contactIn) * 20).toFixed(1)}px)`;
 
         updateFactDeck();
       };
 
-      window.addEventListener('scroll', updateTransition, { passive: true });
-      window.addEventListener('resize', updateTransition);
+      let framePending = false;
+      const scheduleUpdate = () => {
+        if (framePending) return;
+        framePending = true;
+        requestAnimationFrame(() => {
+          framePending = false;
+          updateTransition();
+        });
+      };
+      window.addEventListener('scroll', scheduleUpdate, { passive: true });
+      window.addEventListener('resize', scheduleUpdate);
       updateTransition();
     })();
   </script>

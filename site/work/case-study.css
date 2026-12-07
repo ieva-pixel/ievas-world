@@ -1407,3 +1407,67 @@ a.cs-info-link:focus-visible {
 .cs-star-blue { color: #6B8FA9; }
 .cs-star-red  { color: #C4622A; }
 .cs-star-purple { color: #6B5A7A; }
+
+/* Preview: carry the light palette and typography through case studies. */
+body.cs-body, .cs-main { background: #f5f5f2; color: #283c2f; }
+.cs-hero { background: radial-gradient(ellipse at 85% 15%, #e7e8f6, transparent 48%), #f7f6f1; }
+.cs-hero-title, .cs-section-title, .cs-body h1, .cs-body h2, .cs-body h3 {
+  font-family: var(--ff-sans);
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: -.045em;
+}
+@media (max-width: 639px) {
+  .cs-back { top: 4.3rem; right: 1rem; }
+}
+
+/* Light case-study palette: cover every section, including the formerly dark scenes. */
+body.cs-body { --cs-accent: #516f67 !important; --cs-tint: #e1ebe5 !important; }
+.cs-main { background: #f7f7f4; }
+.cs-section { background: #f7f7f4; }
+.cs-section-dark { background: #e8edf1; color: #213b32; }
+.cs-section-dark .cs-section-title, .cs-section-dark .cs-body strong,
+.cs-section-dark .cs-body em, .cs-section-dark .cs-lede,
+.cs-section-dark .cs-num-item h3, .cs-section-dark .cs-kv-val,
+.cs-section-dark .cs-kpi-num { color: #213b32; }
+.cs-section-dark .cs-eyebrow, .cs-section-dark .cs-body p,
+.cs-section-dark .cs-num-item p, .cs-section-dark .cs-num,
+.cs-section-dark .cs-kv-key, .cs-section-dark .cs-kpi-label,
+.cs-section-dark .cs-kpi-desc { color: #52675e; }
+.cs-section-dark .cs-num-item, .cs-section-dark .cs-kv-list,
+.cs-section-dark .cs-kv-list li, .cs-section-dark .cs-kpis { border-color: rgba(33,59,50,.2); }
+.cs-marquee { background: #e5eee8; color: #213b32; border-color: rgba(33,59,50,.12); }
+.cs-marquee-track { animation-duration: 75s; }
+.cs-marquee-track > span { font-style: normal; font-weight: 500; }
+.cs-pin-wrap { background: #e7e8f4; color: #213b32; }
+.cs-pin-stage::before { opacity: .1; }
+.cs-pin-text h2, .cs-pin-text strong, .cs-pin-text em { color: #213b32; }
+.cs-pin-text p, .cs-pin-eyebrow { color: #52675e; }
+.cs-pin-progress { background: rgba(33,59,50,.2); }
+.cs-next { background: #e2eee8; color: #213b32; }
+.cs-next-title { color: #213b32; font-style: normal; font-weight: 600; }
+.cs-next-eyebrow, .cs-next .cs-next-meta { color: #52675e; }
+.cs-footer { background: #e2eee8; color: #52675e; border-color: rgba(33,59,50,.15); }
+.cs-kpi-num, .cs-quote, .cs-num-item h3, .cs-pin-text h2, .cs-card h3,
+.cs-hero-tagline, .cs-info-value { font-style: normal; }
+.cs-hero-title, .cs-section-title, .cs-pin-text h2 { font-weight: 600; }
+
+/* Keep case-study content on a single continuous light surface. */
+.cs-main, .cs-hero, .cs-section, .cs-section-dark, .cs-marquee,
+.cs-pin-wrap, .cs-next, .cs-footer, .cs-gallery-wrap ~ section.cs-section:not(.cs-section-dark) {
+  background: #f5f5f2;
+}
+.cs-img-reveal::after { content: none !important; }
+.cs-hero-visual, .cs-img-reveal img { opacity: 1; }
+
+/* A shared gradient behind transparent sections keeps color flowing through the page. */
+.cs-main {
+  background: radial-gradient(ellipse at 85% 8%, rgba(215,219,247,.72), transparent 33%),
+              radial-gradient(ellipse at 12% 42%, rgba(214,234,224,.65), transparent 34%),
+              radial-gradient(ellipse at 88% 78%, rgba(220,224,247,.7), transparent 35%), #f7f6f1;
+}
+.cs-hero, .cs-section, .cs-section-dark, .cs-marquee, .cs-pin-wrap, .cs-next, .cs-footer,
+.cs-gallery-wrap ~ section.cs-section:not(.cs-section-dark) { background: transparent; }
+
+/* Hide the moving text bands in the preview. */
+.cs-marquee { display: none; }

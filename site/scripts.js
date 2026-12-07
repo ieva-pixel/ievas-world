@@ -448,15 +448,9 @@ function onPinnedScroll() {
     setStatementWord(wordIndex);
   }
 
-  // Scene 2 — Process: fade the background as Work approaches. Its slide-in
-  // uses native sticky positioning and the overlap defined in CSS.
-  if (procWrap && procSection) {
-    const bgOutP = approachExitP(workPinWrap, 1.05, 0.05);
-    const pr = Math.round(33 + (240 - 33) * bgOutP);
-    const pg = Math.round(46 + (239 - 46) * bgOutP);
-    const pb = Math.round(2  + (233 - 2)  * bgOutP);
-    procSection.style.background = `rgb(${pr},${pg},${pb})`;
-  }
+  // The process scene uses its CSS gradient throughout the transition.
+  if (procWrap && procSection) procSection.style.background = '';
+
 }
 
 function onWorkScroll() {
@@ -747,9 +741,7 @@ const sectionObs = new IntersectionObserver((entries) => {
 document.querySelectorAll('[data-nav-section]').forEach(el => sectionObs.observe(el));
 
 // Initial: light up first 3 hero letters once fonts load so it never feels blank
-window.addEventListener('load', () => {
-  allLetterEls.slice(0, 3).forEach(el => el.classList.add('lit'));
-});
+window.addEventListener('load', onHeroScroll);
 
 /* ─── 6. PAGE TRANSITION ─────────────────────────────────────────────────── */
 const pageOverlay      = document.getElementById('pageOverlay');
