@@ -1,12 +1,12 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   Ieva's World — interactions
+   Ieva's World, interactions
    ───────────────────────────────────────────────────────────────────────────
    Sections:
-     1. DATA            — projects + ovals (edit copy here)
-     2. BUILD           — DOM construction (hero letters, work cards, ovals)
-     3. SCROLL DRIVERS  — hero letter reveal, pinned scenes, work card swap
-     4. REVEAL OBSERVER — fade/slide in on enter
-     5. NAV OBSERVER    — active section indicator
+     1. DATA           , projects + ovals (edit copy here)
+     2. BUILD          , DOM construction (hero letters, work cards, ovals)
+     3. SCROLL DRIVERS , hero letter reveal, pinned scenes, work card swap
+     4. REVEAL OBSERVER, fade/slide in on enter
+     5. NAV OBSERVER   , active section indicator
    ═══════════════════════════════════════════════════════════════════════════ */
 
 /* ─── 1. DATA ─────────────────────────────────────────────────────────── */
@@ -62,7 +62,7 @@ const CIRCLES = [
 
 /* ─── 2. BUILD ────────────────────────────────────────────────────────── */
 
-// 2a. Hero letters — split into spans for color reveal
+// 2a. Hero letters, split into spans for color reveal
 const heroLine1El = document.getElementById('heroLine1');
 const heroLine2El = document.getElementById('heroLine2');
 const allLetterEls = [];
@@ -79,47 +79,39 @@ function buildHeroLine(text, container) {
 buildHeroLine("ieva's", heroLine1El);
 buildHeroLine('world',  heroLine2El);
 
-// 2b. Project cards — stacked, JS swaps them on scroll
+// 2b. Project cards, stacked, JS swaps them on scroll
 const workCardsEl   = document.getElementById('workCards');
 const workProgressEl = document.getElementById('workProgress');
 const workVisualEl  = document.getElementById('workVisual');
 
-// Full-height visual slots travel with their text; only the images have rounded edges.
-const workVisualEls = workVisualEl ? PROJECTS.map((p) => {
-  const item = document.createElement('div');
-  item.className = 'work-visual-item';
-  // If the project has a hero image, show it; otherwise fall back to the
-  // gradient + accent glow used as a placeholder.
-  if (p.image) {
-    // Fit the complete cover inside the frame without viewport-dependent crops.
-    item.innerHTML = `<div class="thumb thumb-image"><img src="${p.image}" alt="${p.title}" loading="lazy"/></div>`;
-  } else {
-    item.innerHTML = `<div class="thumb" style="background:${p.bg}"><div class="thumb-glow" style="background:${p.accent}"></div></div>`;
-  }
-  item.style.transform = 'translateY(100%)';
-  workVisualEl.appendChild(item);
-  return item;
-}) : [];
-
-// Text cards — no visual inside, positioned right of the frame
+// Each column has its own clipped track, like turning a page on scroll.
+const workVisualEls = [];
+workCardsEl.innerHTML = '<div class="work-scene"><div class="work-lane work-lane-description"></div><div class="work-lane work-lane-image"></div><div class="work-lane work-lane-title"></div></div><div class="work-mobile-list"></div>';
+const workDescriptionLane = workCardsEl.querySelector('.work-lane-description');
+const workImageLane = workCardsEl.querySelector('.work-lane-image');
+const workTitleLane = workCardsEl.querySelector('.work-lane-title');
+const workMobileList = workCardsEl.querySelector('.work-mobile-list');
 const workCardEls = PROJECTS.map((p) => {
-  const card = document.createElement('div');
-  card.className = 'work-card';
-  card.style.cssText = 'opacity:1;transition:none;';
-  card.innerHTML = `
-    <div class="work-card-meta">
-      <div class="work-card-counter">${p.num}&thinsp;/&thinsp;${p.total}</div>
-      <h2 class="project-title">${p.title}</h2>
-      <div class="project-eyebrow" style="margin-bottom:0.75rem">${p.eyebrow}</div>
-      <p class="project-desc">${p.desc}</p>
-      <a href="${p.href}" class="pill pill-dark work-card-cta">View case study</a>
-    </div>
-  `;
-  workCardsEl.appendChild(card);
-  return card;
+  const description = document.createElement('div');
+  description.className = 'work-lane-slide work-lane-copy';
+  description.innerHTML = `<p class="project-desc">${p.desc}</p><a href="${p.href}" class="pill pill-dark">View case study</a>`;
+  const image = document.createElement('div');
+  image.className = 'work-lane-slide work-lane-picture';
+  image.innerHTML = `<img src="${p.image}" alt="${p.title}" loading="lazy" />`;
+  const title = document.createElement('div');
+  title.className = 'work-lane-slide work-lane-heading';
+  title.innerHTML = `<h3 class="project-title">${p.title}</h3><div class="project-eyebrow">${p.eyebrow}</div><span class="work-card-counter">${p.num}&thinsp;/&thinsp;${String(PROJECTS.length).padStart(2, '0')}</span>`;
+  const mobile = document.createElement('article');
+  mobile.className = 'work-mobile-card';
+  mobile.innerHTML = `<img src="${p.image}" alt="${p.title}" loading="lazy"/><h3 class="project-title">${p.title}</h3><div class="project-eyebrow">${p.eyebrow}</div><span class="work-card-counter">${p.num}&thinsp;/&thinsp;${String(PROJECTS.length).padStart(2, '0')}</span><p class="project-desc">${p.desc}</p><a href="${p.href}" class="pill pill-dark">View case study</a>`;
+  workDescriptionLane.appendChild(description);
+  workImageLane.appendChild(image);
+  workTitleLane.appendChild(title);
+  workMobileList.appendChild(mobile);
+  return { description, image, title, mobile };
 });
 
-// 2c. Process orbit — circle blobs
+// 2c. Process orbit, circle blobs
 gsap.registerPlugin(ScrollTrigger);
 
 const CIRCLE_SIZE = Math.round(Math.min(210, window.innerWidth * 0.28, window.innerHeight * 0.29));
@@ -169,7 +161,7 @@ const circleEls = procOrbitStage ? CIRCLES.map((c) => {
   return slot;
 }) : [];
 
-// Orbit state — driven by scroll progress via proxy
+// Orbit state, driven by scroll progress via proxy
 const orbitState = { radius: EXIT_R, alpha: 0, angleOffset: -Math.PI * 0.6 };
 let orbitBaseAngle = -Math.PI / 2;
 const N = CIRCLES.length;
@@ -368,7 +360,7 @@ function onHeroScroll() {
   });
 }
 
-// 3b. Scene 1 — Statement (word changes, then Process slides over the content)
+// 3b. Scene 1, Statement (word changes, then Process slides over the content)
 const stmtWrap    = document.getElementById('statement-wrap');
 const stmtSection = document.getElementById('statement');
 const stmtContent = document.getElementById('statementText');
@@ -400,7 +392,7 @@ function applyTimeline(p, content, decorItems, inP) {
   });
 }
 
-// 3c. Scene 2 — Process
+// 3c. Scene 2, Process
 const procWrap    = document.getElementById('process-wrap');
 const procSection = document.getElementById('process');
 
@@ -418,7 +410,7 @@ function onPinnedScroll() {
   const sy = window.scrollY;
   const wh = window.innerHeight;
 
-  // Scene 1 — Statement: subtle drift while next section slides on top
+  // Scene 1, Statement: subtle drift while next section slides on top
   const SLIDE_START = 0.6;
   const stmtP = stmtWrap ? sceneProg(stmtWrap) : 0;
   const slideP = clamp01((stmtP - SLIDE_START) / (1 - SLIDE_START));
@@ -448,115 +440,38 @@ function onPinnedScroll() {
     setStatementWord(wordIndex);
   }
 
-  // The process scene uses its CSS gradient throughout the transition.
-  if (procWrap && procSection) procSection.style.background = '';
-
+  // Scene 2, Process: fade the background as Work approaches. Its slide-in
+  // uses native sticky positioning and the overlap defined in CSS.
+  if (procWrap && procSection) {
+    const bgOutP = approachExitP(workPinWrap, 1.05, 0.05);
+    const pr = 245;
+    const pg = 245;
+    const pb = 242;
+    procSection.style.background = '';
+  }
 }
 
 function onWorkScroll() {
   if (!workPinWrap || !workCardEls.length) return;
-  // Skip pinned-scroll animation on mobile — CSS handles a stacked layout.
-  if (window.innerWidth <= 900) return;
-  const rect        = workPinWrap.getBoundingClientRect();
-  const wh          = window.innerHeight;
-  const totalScroll = workPinWrap.offsetHeight - wh;
-  const globalP     = clamp01(-rect.top / totalScroll);
-
-  // No work-section fade-out — the about-wrap slides up over it (margin-top: -100vh)
-  // Work stays pinned until about fully covers (matched timing).
-  if (workSection) workSection.style.background = '';
-
-  // Header has a larger approach distance so it starts appearing as process exits
-  const headerInP  = smooth(approachInP(workPinWrap, 1.2));
-  // Cards use a tighter approach — they wait for the header to clear
-  const entryInP   = smooth(approachInP(workPinWrap, 0.60));
-  // As about slides in over the last ~14% of work scroll (100vh of 700vh totalScroll),
-  // blur and scale the card content down (rather than letting it slide up — work stays in place).
-  const aboutInP = clamp01((globalP - 0.857) / 0.143);
-  if (workCardsEl) {
-    const blur  = aboutInP * 8;
-    const scale = 1 - aboutInP * 0.06;
-    workCardsEl.style.filter    = aboutInP > 0 ? `blur(${blur.toFixed(2)}px)` : '';
-    workCardsEl.style.transform = aboutInP > 0 ? `scale(${scale.toFixed(3)})` : '';
-    workCardsEl.style.opacity   = entryInP;
-  }
-
-  // Clear the title before the first card starts entering at progress 0.075.
-  if (workHeaderEl) {
-    const hIn  = 1 - Math.pow(1 - clamp01((headerInP - 0.08) / 0.92), 3);
-    const hOut = smooth(clamp01((globalP - 0.015) / 0.06));
-    workHeaderEl.style.opacity   = hIn * (1 - hOut);
-    workHeaderEl.style.transform = `translateY(${((1 - hIn) * 40 - hOut * 50).toFixed(1)}px)`;
-  }
-
-  // Directional card swap — enter from below, exit upward (Marimba-style)
-  // vh units ensure cards are fully off-screen before the next appears.
-  // Last card gets a wider band so its pure-dwell (before about slides in) matches the
-  // dwell of the previous cards.
-  const n          = PROJECTS.length;
-  const CARD_START = 0.10;
-  const CARD_END   = 1.0;
-  const TRANS      = 0.025;
-  const lastBoost  = 1.5;  // last card cardBand is 1.5x the others
-  const stdBand    = (CARD_END - CARD_START) / (n - 1 + lastBoost);
-  const lastBand   = stdBand * lastBoost;
-
-  const lastIdx = workCardEls.length - 1;
-  workCardEls.forEach((card, i) => {
-    const isLast = i === lastIdx;
-    const cs     = CARD_START + i * stdBand;
-    const ce     = isLast ? cs + lastBand : cs + stdBand;
-    const entryS = cs - TRANS, entryE = cs + TRANS;
-    const exitS  = ce - TRANS, exitE  = ce + TRANS;
-
-    let op, ty;
-    if (globalP <= entryS) {
-      op = 1; ty = 100;                              // waiting below (clipped by overflow:hidden)
-    } else if (globalP < entryE) {
-      const t = (globalP - entryS) / (TRANS * 2);
-      const e = 1 - Math.pow(1 - t, 2.5);           // ease-out snap up
-      op = 1;
-      ty = (1 - e) * 100;                            // 100vh → 0
-    } else if (globalP < exitS) {
-      op = 1; ty = 0;                                // dwell
-    } else if (globalP < exitE) {
-      // Last card stays in place; about-wrap slides up over it (blur+scale handles fade)
-      if (isLast) {
-        op = 1; ty = 0;
-      } else {
-        const t = (globalP - exitS) / (TRANS * 2);
-        const e = Math.pow(t, 2);                    // ease-in push out
-        op = 1 - e * 0.35;
-        ty = -e * 100;                               // 0 → -100vh
-      }
-    } else {
-      if (isLast) {
-        op = 1; ty = 0;                              // last card holds in place
-      } else {
-        op = 0; ty = -100;                           // gone above
-      }
-    }
-
-    card.style.opacity      = op;
-    card.style.transform    = `translateY(${ty.toFixed(2)}vh)`;
-    card.style.pointerEvents = op > 0.5 ? 'auto' : 'none';
-
-    // Match the text's viewport-height travel exactly, including entry and exit.
-    if (workVisualEls[i]) {
-      workVisualEls[i].style.transform = `translateY(${ty.toFixed(2)}vh)`;
-      workVisualEls[i].style.opacity = op;
-    }
+  const staticLayout = window.innerWidth <= 900 || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const rect = workPinWrap.getBoundingClientRect();
+  const total = Math.max(1, workPinWrap.offsetHeight - window.innerHeight);
+  const progress = clamp01(-rect.top / total);
+  // Keep the first project still for a full viewport after the section pins.
+  const hold = window.innerHeight * 0.9;
+  const travel = Math.max(1, total * 0.75 - hold);
+  const position = clamp01((-rect.top - hold) / travel) * (workCardEls.length - 1);
+  const activeIndex = Math.min(workCardEls.length - 1, Math.round(position));
+  workCardEls.forEach((slide, index) => {
+    const active = index === activeIndex;
+    [slide.description, slide.image, slide.title].forEach((item) => {
+      item.style.transform = `translate3d(0, ${(index - position) * 100}%, 0)`;
+      item.setAttribute('aria-hidden', String(!active));
+    });
+    slide.description.style.pointerEvents = active ? 'auto' : 'none';
+    slide.description.querySelector('a').tabIndex = active ? 0 : -1;
   });
-
-  const activeIdx = Math.min(n - 1, Math.floor(clamp01((globalP - CARD_START) / (CARD_END - CARD_START)) * n));
-  if (workProgressEl) workProgressEl.textContent = `${String(activeIdx + 1).padStart(2, '0')} / 0${n}`;
-
-  // Work star field parallax
-  const starOp = Math.min(globalP * 6, (1 - globalP) * 6, 0.85);
-  workStarItems.forEach(({ el, speed }) => {
-    el.style.opacity   = Math.max(0, starOp);
-    el.style.transform = `translateY(${(-globalP * wh * speed).toFixed(1)}px)`;
-  });
+  if (workProgressEl) workProgressEl.textContent = `${String(activeIndex + 1).padStart(2, '0')} / ${String(workCardEls.length).padStart(2, '0')}`;
 }
 
 function onAboutScroll() {
@@ -592,7 +507,7 @@ function onScroll() {
   onPinnedScroll();
   onWorkScroll();
   onAboutScroll();
-  scheduleWorkAutoScrollCheck();
+
 }
 
 /* Auto-scroll past the "My projects" title screen.
@@ -600,7 +515,7 @@ function onScroll() {
    (b) when they click the "Work" nav item. Uses a custom JS animation with
    adjustable duration so the scroll feels slow and deliberate, not abrupt. */
 const _prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const WORK_AUTOSCROLL_DURATION = 1800; // ms — slower, more cinematic
+const WORK_AUTOSCROLL_DURATION = 1800; // ms, slower, more cinematic
 let workIdleTimer = null;
 let workAutoScrolling = false;
 
@@ -648,7 +563,7 @@ function checkWorkAutoScroll() {
   const rect = workPinWrap.getBoundingClientRect();
   const wh   = window.innerHeight;
   // Are we currently parked on the title area? (wrap top near or just past viewport top,
-  // and we're within the first ~8% of the wrap — i.e. still on the title, not into cards.)
+  // and we're within the first ~8% of the wrap, i.e. still on the title, not into cards.)
   const inTitle = rect.top <= 0 && rect.top > -(workPinWrap.offsetHeight - wh) * 0.08;
   if (!inTitle) return;
   triggerWorkAutoScroll();
@@ -661,13 +576,13 @@ function triggerWorkAutoScroll() {
   smoothScrollToY(target, WORK_AUTOSCROLL_DURATION);
 }
 
-// Hook the "Work" nav item — two-phase scroll:
+// Hook the "Work" nav item, two-phase scroll:
 //
 //   PHASE 1: native browser smooth-scroll to the top of the work pin-wrap
 //            (the "My projects" title). Same mechanism, speed and easing as
 //            the other homepage anchors.
 //
-//   PAUSE:   ~1.8s on the title before advancing — deliberate beat, feels
+//   PAUSE:   ~1.8s on the title before advancing, deliberate beat, feels
 //            intentional. Total click → first project ≈ 2.4s.
 //
 //   PHASE 2: fast smooth-scroll past the title to the first project card.
@@ -677,18 +592,10 @@ const WORK_NAV_PHASE2_DELAY    = 1300; // ms to wait on the title before advanci
 const WORK_NAV_PHASE2_DURATION = 700;  // ms duration of the advance itself
 const workNavItem = document.querySelector('[data-nav="work"]');
 if (workNavItem && workPinWrap) {
-  workNavItem.addEventListener('click', (e) => {
-    e.preventDefault();
+  workNavItem.addEventListener('click', (event) => {
+    event.preventDefault();
     history.replaceState(null, '', '#work');
     window.scrollTo({ top: workPinWrap.offsetTop, behavior: 'smooth' });
-    if (workNavPhase2Timer) clearTimeout(workNavPhase2Timer);
-    workNavPhase2Timer = setTimeout(() => {
-      workNavPhase2Timer = null;
-      if (!workPinWrap || _prefersReducedMotion) return;
-      const totalScroll = workPinWrap.offsetHeight - window.innerHeight;
-      const target      = workPinWrap.offsetTop + totalScroll * 0.12;
-      smoothScrollToY(target, WORK_NAV_PHASE2_DURATION);
-    }, WORK_NAV_PHASE2_DELAY);
   });
 }
 
@@ -698,6 +605,52 @@ if (aboutContent) { aboutContent.style.cssText = 'opacity:0;filter:blur(10px);tr
 stmtDecor.forEach(d => { d.el.style.opacity = '0'; });
 
 window.addEventListener('scroll', onScroll, { passive: true });
+
+// Once the visitor pauses, gently settle on the nearest project. The visitor
+// can interrupt immediately, and the first and final sections remain free.
+let projectSnapTimer = null;
+let projectSnapFrame = null;
+let projectSnapLastY = window.scrollY;
+let projectSnapDirection = 1;
+function cancelProjectSnap() {
+  clearTimeout(projectSnapTimer);
+  if (projectSnapFrame !== null) cancelAnimationFrame(projectSnapFrame);
+  projectSnapFrame = null;
+}
+['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(type => {
+  window.addEventListener(type, cancelProjectSnap, { passive: true });
+});
+function scheduleProjectSnap() {
+  if (projectSnapFrame !== null || window.innerWidth <= 900 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const deltaY = window.scrollY - projectSnapLastY;
+  if (Math.abs(deltaY) > 0.1) projectSnapDirection = Math.sign(deltaY);
+  projectSnapLastY = window.scrollY;
+  clearTimeout(projectSnapTimer);
+  projectSnapTimer = setTimeout(() => {
+    const rect = workPinWrap.getBoundingClientRect();
+    const total = Math.max(1, workPinWrap.offsetHeight - window.innerHeight);
+    const hold = window.innerHeight * 0.9;
+    const travel = Math.max(1, total * 0.75 - hold);
+    const distance = -rect.top;
+    if (distance <= hold || distance >= hold + travel) return;
+    const position = (distance - hold) / travel * (workCardEls.length - 1);
+    const index = projectSnapDirection > 0 ? Math.ceil(position - 0.01) : Math.floor(position + 0.01);
+    const target = window.scrollY + rect.top + hold + travel * index / (workCardEls.length - 1);
+    const start = window.scrollY;
+    const delta = target - start;
+    if (Math.abs(delta) < 2) return;
+    const duration = Math.min(650, Math.max(300, Math.abs(delta) * 0.55));
+    const started = performance.now();
+    const step = (now) => {
+      const t = Math.min(1, (now - started) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      window.scrollTo({ top: start + delta * eased, behavior: 'instant' });
+      projectSnapFrame = t < 1 ? requestAnimationFrame(step) : null;
+    };
+    projectSnapFrame = requestAnimationFrame(step);
+  }, 200);
+}
+window.addEventListener('scroll', scheduleProjectSnap, { passive: true });
 onScroll();
 
 /* ─── 4. REVEAL OBSERVER ──────────────────────────────────────────────── */
