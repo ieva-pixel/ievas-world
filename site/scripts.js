@@ -134,6 +134,54 @@ const PROCESS_SHAPES = {
   design: 'images/process/shape-circle2.webp',
 };
 
+// A distant, label-free view of the same shapes lives behind the statement.
+// As the next section approaches it grows into the process orbit.
+const statementScene = document.getElementById('statement');
+const processWrap = document.getElementById('process-wrap');
+const previewOrbs = [];
+const processEntryRadius = ORBIT_R * 1.35;
+let processApproach = 1;
+if (statementScene && processWrap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const backdrop = document.createElement('div');
+  backdrop.className = 'statement-orbit-preview';
+  backdrop.style.setProperty('--preview-orb-size', `${CIRCLE_SIZE * 1.3}px`);
+  backdrop.setAttribute('aria-hidden', 'true');
+  CIRCLES.forEach((circle) => {
+    const img = document.createElement('img');
+    img.src = PROCESS_SHAPES[circle.variant];
+    img.alt = '';
+    if (circle.variant === 'build') img.className = 'statement-orbit-build';
+    backdrop.appendChild(img);
+    previewOrbs.push(img);
+  });
+  document.body.appendChild(backdrop);
+  document.body.classList.add('continuous-process-preview');
+  const updatePreviewOrbs = () => {
+    const processTop = processWrap.getBoundingClientRect().top;
+    const statementTop = document.getElementById('statement-wrap').getBoundingClientRect().top;
+    const approach = Math.max(0, Math.min(1, (window.innerHeight - processTop) / window.innerHeight));
+    processApproach = approach;
+    const eased = approach * approach * (3 - 2 * approach);
+    document.documentElement.style.setProperty('--process-blend', eased);
+    document.documentElement.style.setProperty('--statement-exit-opacity', 1 - Math.max(0, Math.min(1, (approach - 0.12) / 0.48)));
+    document.documentElement.style.setProperty('--process-heading-opacity', Math.max(0, Math.min(1, (approach - 0.72) / 0.28)));
+    backdrop.style.visibility = statementTop <= 0 && processTop > 0 ? 'visible' : 'hidden';
+    const entrance = Math.max(0, Math.min(1, -statementTop / (window.innerHeight * 0.45)));
+    backdrop.style.opacity = entrance * entrance * (3 - 2 * entrance);
+    const scale = 0.43 + eased * 0.57;
+    const radius = processEntryRadius * (0.78 + eased * 0.22);
+    previewOrbs.forEach((img, i) => {
+      const angle = (i / CIRCLES.length) * Math.PI * 2 - Math.PI / 2 - Math.PI * 0.6;
+      img.style.transform = `translate(${Math.cos(angle) * radius}px, ${Math.sin(angle) * radius}px) scale(${scale})`;
+      img.style.filter = `${i === 3 ? 'hue-rotate(185deg) ' : ''}blur(${(12 * (1 - eased)).toFixed(1)}px)`;
+      img.style.opacity = 0.4 + eased * 0.6;
+    });
+  };
+  window.addEventListener('scroll', updatePreviewOrbs, { passive: true });
+  window.addEventListener('resize', updatePreviewOrbs, { passive: true });
+  updatePreviewOrbs();
+}
+
 const circleEls = procOrbitStage ? CIRCLES.map((c) => {
   const slot = document.createElement('div');
   slot.className = 'proc-circle-slot';
@@ -162,7 +210,7 @@ const circleEls = procOrbitStage ? CIRCLES.map((c) => {
 }) : [];
 
 // Orbit state, driven by scroll progress via proxy
-const orbitState = { radius: EXIT_R, alpha: 0, angleOffset: -Math.PI * 0.6 };
+const orbitState = { radius: processEntryRadius, alpha: 1, angleOffset: -Math.PI * 0.6 };
 let orbitBaseAngle = -Math.PI / 2;
 const N = CIRCLES.length;
 
@@ -180,9 +228,9 @@ function updateOrbitFromProgress() {
   if (p <= ENTRY_END) {
     const t  = p / ENTRY_END;
     const eR = easeOut2(t);
-    orbitState.radius      = EXIT_R - (EXIT_R - ORBIT_R) * eR;
+    orbitState.radius      = processEntryRadius - (processEntryRadius - ORBIT_R) * eR;
     orbitState.angleOffset = -Math.PI * 0.6 * (1 - eR);
-    orbitState.alpha       = Math.min(1, t * 2.0);
+    orbitState.alpha       = 1;
     orbitBaseAngle         = -Math.PI / 2 + EDGE_ANGLE * easeIn2(t);
   } else if (p <= ORBIT_END) {
     const rp = (p - ENTRY_END) / (ORBIT_END - ENTRY_END);
@@ -207,7 +255,8 @@ gsap.ticker.add(() => {
   circleEls.forEach((el, i) => {
     const a = (i / N) * Math.PI * 2 + orbitBaseAngle + orbitState.angleOffset;
     el.style.transform = `translate(${(Math.cos(a) * orbitState.radius).toFixed(2)}px,${(Math.sin(a) * orbitState.radius).toFixed(2)}px)`;
-    el.style.opacity   = orbitState.alpha;
+    el.style.opacity   = processApproach < 1 ? 0 : orbitState.alpha;
+    el.querySelector('.orb-content').style.opacity = Math.min(1, orbitProxy.p / (ENTRY_END * 0.65));
 
   });
 
