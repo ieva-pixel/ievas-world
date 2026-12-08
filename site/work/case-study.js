@@ -20,8 +20,8 @@ const $$     = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ─── 1. PAGE TRANSITION ──────────────────────────────────────────────────── */
-const overlay      = document.querySelector('.cs-overlay');
-const overlayLabel = document.querySelector('.cs-overlay-label');
+const overlay      = document.querySelector('.page-wipe');
+const overlayLabel = document.querySelector('.page-wipe-label');
 
 // Entry: overlay starts covering, slides up off-screen revealing the page
 function playEntry() {

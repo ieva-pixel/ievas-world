@@ -22,7 +22,7 @@ body.cs-body {
 }
 
 /* ─── PAGE TRANSITION OVERLAY ────────────────────────────────────────────── */
-.cs-overlay {
+.page-wipe {
   position: fixed;
   inset: 0;
   z-index: 9998;
@@ -31,17 +31,11 @@ body.cs-body {
   transform: translateY(100%);
   will-change: transform;
 }
-.cs-overlay::after {
-  content: '';
-  position: absolute;
-  left: 0; right: 0; top: 0;
-  height: 6vh;
-  background: inherit;
-  transform: translateY(-100%) scaleY(2);
-  transform-origin: bottom;
-  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+.page-wipe::before,
+.page-wipe::after {
+  content: none !important;
 }
-.cs-overlay-label {
+.page-wipe-label {
   position: absolute;
   inset: 0;
   display: flex;

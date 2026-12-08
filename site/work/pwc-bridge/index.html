@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../styles.css?v=20261207-preview" />
-  <link rel="stylesheet" href="../case-study.css?v=20261207-preview" />
+  <link rel="stylesheet" href="../case-study.css?v=20261208-rect-wipe" />
   <style>
     .cs-chart-comparison { display: flex; flex-direction: column; gap: 1rem; align-items: center; justify-content: center; }
     .cs-chart-comparison figure { margin: 0; width: min(100%, 54vh); min-width: 0; flex: 0 0 auto; }
@@ -37,12 +37,13 @@
     @media (max-width: 900px) { .cs-pin-frame.cs-chart-comparison { aspect-ratio: auto; } .cs-chart-comparison figure { width: 100%; } }
   </style>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style id="straight-page-transition">.page-wipe { border-radius: 0 !important; clip-path: none !important; } .page-wipe::before, .page-wipe::after { content: none !important; display: none !important; }</style>
 </head>
 <body class="cs-body" style="--cs-accent:#8FA96B;--cs-tint:#1e2c0e;">
 
   <!-- PAGE TRANSITION OVERLAY -->
-  <div class="cs-overlay" aria-hidden="true">
-    <div class="cs-overlay-label">PwC Bridge</div>
+  <div class="page-wipe" aria-hidden="true">
+    <div class="page-wipe-label">PwC Bridge</div>
   </div>
 
   <!-- CUSTOM CURSOR -->
@@ -366,6 +367,6 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="../case-study.js?v=20261207-preview" defer></script>
+  <script src="../case-study.js?v=20261208-rect-wipe" defer></script>
 </body>
 </html>

@@ -28,14 +28,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../styles.css?v=20261207-honey-review" />
-  <link rel="stylesheet" href="../case-study.css?v=20261207-honey-review" />
+  <link rel="stylesheet" href="../case-study.css?v=20261208-rect-wipe" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="design-decisions.css?v=2" />
+  <style id="straight-page-transition">.page-wipe { border-radius: 0 !important; clip-path: none !important; } .page-wipe::before, .page-wipe::after { content: none !important; display: none !important; }</style>
 </head>
 <body class="cs-body" style="--cs-accent:#C8A84B;--cs-tint:#2e2208;">
 
-  <div class="cs-overlay" aria-hidden="true">
-    <div class="cs-overlay-label">Hey Honey</div>
+  <div class="page-wipe" aria-hidden="true">
+    <div class="page-wipe-label">Hey Honey</div>
   </div>
 
   <div class="cs-cursor" aria-hidden="true">
@@ -481,6 +482,6 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="../case-study.js?v=20261207-honey-review" defer></script>
+  <script src="../case-study.js?v=20261208-rect-wipe" defer></script>
 </body>
 </html>
