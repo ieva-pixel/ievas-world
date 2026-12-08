@@ -27,9 +27,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../../styles.css?v=20261207-preview" />
-  <link rel="stylesheet" href="../case-study.css?v=20261207-preview" />
+  <link rel="stylesheet" href="../../styles.css?v=20261208-latest" />
+  <link rel="stylesheet" href="../case-study.css?v=20261208-latest" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    @media (min-width: 901px) {
+      .certifaction-result-image { transform: translateY(4rem); }
+    }
+  </style>
 </head>
 <body class="cs-body" style="--cs-accent:#6B8FA9;--cs-tint:#0a1520;">
 
@@ -177,9 +182,9 @@
                    class="cs-pin-img cs-pin-img-contain cs-pin-img-zoom" />
             </div>
             <div class="cs-pin-frame cs-pin-frame-matrix">
-              <img src="competitive-audit.jpg"
+              <img src="competitive-audit-clean.svg"
                    alt="Competitive audit, side-by-side feature comparison across e-signature platforms"
-                   class="cs-pin-img cs-pin-img-tall cs-pin-img-zoom" />
+                   class="cs-pin-img cs-pin-img-contain cs-pin-img-zoom" />
             </div>
             <div class="cs-pin-frame cs-pin-frame-matrix">
               <img src="onboarding-mockup.png"
@@ -194,32 +199,24 @@
 
     <!-- ═══ TESTING RESULT ═══ -->
     <section class="cs-section cs-section-dark">
-      <div class="cs-eyebrow">The result that mattered</div>
-      <h2 class="cs-section-title">Onboarding moved task completion from 3/10 to 7/10.</h2>
-
-      <div class="cs-cols cs-fade">
-        <div class="cs-body">
-          <p class="cs-lede">
-            In the first test, <strong>3 out of 10 users completed the task without asking questions</strong>. The other participants needed help understanding what to do.
-          </p>
-          <p>
-            After introducing the onboarding flow, <strong>7 out of 10 completed the same task independently</strong>. Two still had questions, while one could not complete it.
-          </p>
-          <p>
-            The follow-up test suggested that onboarding helped make the first steps clearer, while showing where further improvements were needed.
-          </p>
-        </div>
+      <div class="cs-cols cs-cols-equal cs-fade" style="align-items: center;">
         <div>
-          <div class="cs-kpis cs-kpis-stack" style="grid-template-columns: 1fr; border: 0; padding: 0; margin: 0; gap: 1.5rem; text-align: center;">
-            <div>
-              <span class="cs-kpi-num">3 / 10</span>
-              <span class="cs-kpi-label">Before, independent task completion</span>
-            </div>
-            <div>
-              <span class="cs-kpi-num">7 / 10</span>
-              <span class="cs-kpi-label">After, independent task completion</span>
-            </div>
+          <div class="cs-eyebrow">The result that mattered</div>
+          <h2 class="cs-section-title">Onboarding moved task completion from 3/10 to 7/10.</h2>
+          <div class="cs-body">
+          <p class="cs-lede">
+            I tested the platform with 10 people who had never used it before, observing some sessions in person and others online. I asked them to sign up, upload and sign a document, then send it to another person for their signature. I watched how they approached the task, noted where they got stuck and answered their questions.
+          </p>
+          <p>
+            Some participants weren’t sure where to click after signing up or didn’t understand the area for dragging in a document. Others struggled to find how to invite another signer or send the document. I designed step-by-step tooltips to highlight these actions as users moved through the flow.
+          </p>
+          <p>
+            In the first test, 3 out of 10 participants completed the task without asking questions. I then tested the redesigned experience with a different group of 10 people, all new to the platform. In that test, 7 out of 10 completed the task independently.
+          </p>
           </div>
+        </div>
+        <div class="cs-col-center certifaction-result-image">
+          <img src="selected works/Certify document.png" alt="Certifaction onboarding showing the certify document step and its guidance tooltip" style="display: block; width: 100%; height: auto; border-radius: 1.5rem;" />
         </div>
       </div>
     </section>
@@ -370,6 +367,6 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="../case-study.js?v=20261207-preview" defer></script>
+  <script src="../case-study.js?v=20261208-latest" defer></script>
 </body>
 </html>

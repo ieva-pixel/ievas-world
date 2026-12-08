@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200">
+<rect width="1600" height="1200" rx="28" fill="#fafaf8"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="80" y="92" fill="#68746b" font-size="19" letter-spacing="2">CERTIFACTION  /  RESEARCH</text>
+<text x="80" y="165" fill="#233b32" font-size="52" font-weight="600">Comparing e-signature platforms</text>
+<text x="80" y="211" fill="#66736b" font-size="22">A look at sign-up, features and sending documents to others.</text>
+<line x1="80" y1="250" x2="1520" y2="250" stroke="#ccd5cd" stroke-width="2"/>
+<text x="80" y="299" fill="#748077" font-size="18" font-weight="600">Platform</text>
+<text x="300" y="299" fill="#748077" font-size="18" font-weight="600">Design</text>
+<text x="545" y="299" fill="#748077" font-size="18" font-weight="600">Getting started</text>
+<text x="790" y="299" fill="#748077" font-size="18" font-weight="600">Free features</text>
+<text x="1035" y="299" fill="#748077" font-size="18" font-weight="600">Paid features</text>
+<text x="1280" y="299" fill="#748077" font-size="18" font-weight="600">Sending to others</text>
+<line x1="80" y1="322" x2="1520" y2="322" stroke="#ccd5cd" stroke-width="2"/>
+<text x="80" y="365" fill="#233b32" font-size="25" font-weight="600">Skribble</text>
+<text x="300" y="365" fill="#44554b" font-size="20">
+<tspan x="300" dy="0">Playful images and</tspan>
+<tspan x="300" dy="30">simple headings.</tspan>
+</text>
+<text x="545" y="365" fill="#44554b" font-size="20">
+<tspan x="545" dy="0">Clear sign-up steps;</tspan>
+<tspan x="545" dy="30">password feedback.</tspan>
+</text>
+<text x="790" y="365" fill="#44554b" font-size="20">
+<tspan x="790" dy="0">Invite signers and</tspan>
+<tspan x="790" dy="30">upload a signature.</tspan>
+<tspan x="790" dy="30">Free limit unclear.</tspan>
+</text>
+<text x="1035" y="365" fill="#44554b" font-size="20">
+<tspan x="1035" dy="0">Two free signatures</tspan>
+<tspan x="1035" dy="30">per month; paid</tspan>
+<tspan x="1035" dy="30">signature options.</tspan>
+</text>
+<text x="1280" y="365" fill="#44554b" font-size="20">
+<tspan x="1280" dy="0">Invite by email.</tspan>
+<tspan x="1280" dy="30">Signers need</tspan>
+<tspan x="1280" dy="30">an account.</tspan>
+</text>
+<line x1="80" y1="510" x2="1520" y2="510" stroke="#e0e5df" stroke-width="2"/>
+<text x="80" y="555" fill="#233b32" font-size="25" font-weight="600">DocuSign</text>
+<text x="300" y="555" fill="#44554b" font-size="20">
+<tspan x="300" dy="0">An explainer video</tspan>
+<tspan x="300" dy="30">and large menus.</tspan>
+</text>
+<text x="545" y="555" fill="#44554b" font-size="20">
+<tspan x="545" dy="0">A long sign-up form;</tspan>
+<tspan x="545" dy="30">a guide to signing.</tspan>
+</text>
+<text x="790" y="555" fill="#44554b" font-size="20">
+<tspan x="790" dy="0">30-day trial;</tspan>
+<tspan x="790" dy="30">templates and</tspan>
+<tspan x="790" dy="30">multiple signers.</tspan>
+</text>
+<text x="1035" y="555" fill="#44554b" font-size="20">
+<tspan x="1035" dy="0">Comments, branding,</tspan>
+<tspan x="1035" dy="30">in-person signing</tspan>
+<tspan x="1035" dy="30">and payments.</tspan>
+</text>
+<text x="1280" y="555" fill="#44554b" font-size="20">
+<tspan x="1280" dy="0">Adding a signer</tspan>
+<tspan x="1280" dy="30">was unclear. No</tspan>
+<tspan x="1280" dy="30">account needed to sign.</tspan>
+</text>
+<line x1="80" y1="700" x2="1520" y2="700" stroke="#e0e5df" stroke-width="2"/>
+<text x="80" y="745" fill="#233b32" font-size="25" font-weight="600">HelloSign</text>
+<text x="300" y="745" fill="#44554b" font-size="20">
+<tspan x="300" dy="0">Animated demo,</tspan>
+<tspan x="300" dy="30">chat and clear</tspan>
+<tspan x="300" dy="30">pricing.</tspan>
+</text>
+<text x="545" y="745" fill="#44554b" font-size="20">
+<tspan x="545" dy="0">Sign up with Google</tspan>
+<tspan x="545" dy="30">or Dropbox; opens</tspan>
+<tspan x="545" dy="30">plans and pricing.</tspan>
+</text>
+<text x="790" y="745" fill="#44554b" font-size="20">
+<tspan x="790" dy="0">Three free documents;</tspan>
+<tspan x="790" dy="30">cloud uploads,</tspan>
+<tspan x="790" dy="30">reminders and fields.</tspan>
+</text>
+<text x="1035" y="745" fill="#44554b" font-size="20">
+<tspan x="1035" dy="0">More templates,</tspan>
+<tspan x="1035" dy="30">branding and</tspan>
+<tspan x="1035" dy="30">team tools.</tspan>
+</text>
+<text x="1280" y="745" fill="#44554b" font-size="20">
+<tspan x="1280" dy="0">Easy to add signers.</tspan>
+<tspan x="1280" dy="30">No account needed</tspan>
+<tspan x="1280" dy="30">to sign.</tspan>
+</text>
+<line x1="80" y1="890" x2="1520" y2="890" stroke="#e0e5df" stroke-width="2"/>
+<text x="80" y="935" fill="#233b32" font-size="25" font-weight="600">PandaDoc</text>
+<text x="300" y="935" fill="#44554b" font-size="20">
+<tspan x="300" dy="0">Animations explain</tspan>
+<tspan x="300" dy="30">the product.</tspan>
+</text>
+<text x="545" y="935" fill="#44554b" font-size="20">
+<tspan x="545" dy="0">Work email first;</tspan>
+<tspan x="545" dy="30">invite teammates and</tspan>
+<tspan x="545" dy="30">verify email.</tspan>
+</text>
+<text x="790" y="935" fill="#44554b" font-size="20">
+<tspan x="790" dy="0">14-day trial;</tspan>
+<tspan x="790" dy="30">signatures, uploads</tspan>
+<tspan x="790" dy="30">and payments.</tspan>
+</text>
+<text x="1035" y="935" fill="#44554b" font-size="20">
+<tspan x="1035" dy="0">Templates, editor,</tspan>
+<tspan x="1035" dy="30">analytics and</tspan>
+<tspan x="1035" dy="30">integrations.</tspan>
+</text>
+<text x="1280" y="935" fill="#44554b" font-size="20">
+<tspan x="1280" dy="0">Send by email or link.</tspan>
+<tspan x="1280" dy="30">No account needed</tspan>
+<tspan x="1280" dy="30">to sign.</tspan>
+</text>
+<line x1="80" y1="1080" x2="1520" y2="1080" stroke="#e0e5df" stroke-width="2"/>
+</g></svg>
