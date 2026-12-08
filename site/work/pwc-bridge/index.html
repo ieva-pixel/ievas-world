@@ -29,6 +29,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../styles.css?v=20261207-preview" />
   <link rel="stylesheet" href="../case-study.css?v=20261207-preview" />
+  <style>
+    .cs-chart-comparison { display: flex; flex-direction: column; gap: 1rem; align-items: center; justify-content: center; }
+    .cs-chart-comparison figure { margin: 0; width: min(100%, 54vh); min-width: 0; flex: 0 0 auto; }
+    .cs-chart-comparison figcaption { color: #52675e; font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; margin-bottom: .4rem; }
+    .cs-chart-comparison img { display: block; width: 100%; max-width: 100%; height: auto; clip-path: inset(0 1% 0 0); }
+    @media (max-width: 900px) { .cs-pin-frame.cs-chart-comparison { aspect-ratio: auto; } .cs-chart-comparison figure { width: 100%; } }
+  </style>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 </head>
 <body class="cs-body" style="--cs-accent:#8FA96B;--cs-tint:#1e2c0e;">
@@ -149,16 +156,13 @@
           <h2 class="cs-section-title">Lead and sole UX/UI designer.</h2>
           <div class="cs-body cs-fade">
             <p>
-              I was part of a team of around ten, working closely with two developers and a project manager, with regular feedback from stakeholders across the business.
+              As the lead and sole UX/UI designer, I took Bridge from early research through to design and handoff. Before designing, we spoke with colleagues across roles and departments to understand which tasks were difficult or time-consuming and what would make their work easier.
             </p>
             <p>
-              We worked within strict brand and design constraints, using PwC’s existing component library as our starting point. Building a new tool meant finding new ways to use those components, combining them or creating new ones when existing options did not fit.
+              Once we had designs to test, I prepared role-specific tasks and led 15 individual usability sessions. I recorded and reviewed the sessions, documented where people got stuck and brought the findings back to the team. Together, we ran a workshop to prioritise fixes and decide what was feasible to implement.
             </p>
             <p>
-              Any additions or changes had to go through two rounds of approval: first the central design team, then the local brand team. This made the process lengthy and required careful planning.
-            </p>
-            <p>
-              Although the approval process took time, the work had a wider impact. Components I created for Bridge are now used by teams across PwC globally.
+              I worked closely with two developers and a project manager throughout design and delivery. After the changes, the team received significantly fewer emails asking how to complete specific tasks. A further round of testing was planned, but I left PwC before it took place.
             </p>
           </div>
         </div>
@@ -178,124 +182,50 @@
     <div class="cs-pin-wrap">
       <div class="cs-pin-stage">
         <div class="cs-pin-text">
-          <div class="cs-pin-eyebrow">Stakeholder dynamics</div>
           <div class="cs-pin-phases">
             <div class="cs-pin-phase">
-              <h2>Stakeholder expectations did not always match everyday user needs.</h2>
-              <p>
-                The PwC partners funding Bridge were also users, but they did not rely on it daily. Their requirements carried significant weight, even when feedback from frequent users pointed in a different direction. This limited some design decisions and meant making compromises.
+              <div class="cs-pin-eyebrow">The user journey</div>
+              <h2>Joining a new client engagement</h2>
+              <p><strong>Before Bridge</strong><br />
+                When a colleague was added to an engagement, a team member would contact them. To understand the project, they then had to piece together information from SharePoint, Excel sheets, emails and conversations with colleagues. Finding everything could take a day or two.
+              </p>
+              <p><strong>With Bridge</strong><br />
+                The colleague receives an email with a direct link to the engagement detail page. There, they can find project details, risk status, cost and billing information, and the people involved. And if the risk status is marked “restricted,” they can see each team member’s role and contact the responsible person directly from Bridge to ask what it means.
               </p>
             </div>
             <div class="cs-pin-phase">
-              <h2>Explaining design decisions became a key part of my role.</h2>
-              <p>
-                I used findings from user research to explain what people needed and why certain design choices mattered, whether I was speaking to partners, developers or tax specialists.
-              </p>
+              <div class="cs-pin-eyebrow">Design leadership</div>
+              <h2>Letting users decide what comes first</h2>
+              <p>Partners wanted the client dashboard to highlight <strong>fees by partner</strong>, so they could compare performance. Associates, managers and directors wanted the <strong>client list</strong> at the top, where they could quickly find the clients they worked with.</p>
+              <p>I brought findings from user interviews to the team and highlighted why the client list mattered to daily users. Knowing that the partners funded Bridge and their priorities carried weight, I looked for a solution that could serve both groups.</p>
+              <p>I first discussed dashboard customisation with the developers to check whether it was feasible and how long it would take. Once they confirmed it was possible, I presented the design to the team.</p>
+              <p>We added a <strong>Customise dashboard</strong> button that lets people rearrange sections to suit their work. Partners can bring fees to the top, while other users can put the client list first.</p>
             </div>
             <div class="cs-pin-phase">
-              <h2>The pilot launched eleven months after kickoff.</h2>
-              <p>
-                Despite the complexity of the environment and the constraints of a locked design system, the pilot version went live in November 2024, less than a year after I joined.
-              </p>
+              <div class="cs-pin-eyebrow">Responding to feedback</div>
+              <h2>A clearer chart, adopted across PwC globally</h2>
+              <p>The first version of the client performance chart was assembled from existing PwC library components. It showed trends over time, but the lines were difficult to interpret and the key figures sat below the chart, where they were easy to miss.</p>
+              <p>Partners wanted to see total fees and the monthly average at a glance. Their feedback showed me that combining existing components was not enough for this need, so I designed a custom component.</p>
+              <p>The revised version brings the key figures forward and compares each month’s fees with the previous year using labelled bars. Hovering over a bar reveals the exact amount.</p>
+              <p>I submitted the custom component to the global design team and then the Swiss branding team for approval. The partners’ requests helped me make the case for it, although the process still took time. The component was approved and is now used by PwC teams globally.</p>
             </div>
           </div>
         </div>
         <div class="cs-pin-visual">
           <div class="cs-pin-frames">
             <div class="cs-pin-frame cs-pin-frame-matrix">
-              <svg viewBox="0 0 600 520" xmlns="http://www.w3.org/2000/svg" class="cs-svg-matrix" preserveAspectRatio="xMidYMid meet" role="img" aria-label="User-stakeholder power and interest matrix">
-                <!-- Quadrant fills -->
-                <rect x="60" y="64" width="250" height="190" class="m-fill-a"/>
-                <rect x="310" y="64" width="250" height="190" class="m-fill-b"/>
-                <rect x="60" y="254" width="250" height="190" class="m-fill-c"/>
-                <rect x="310" y="254" width="250" height="190" class="m-fill-a"/>
-                <!-- Plot border -->
-                <rect x="60" y="64" width="500" height="380" class="m-border"/>
-                <!-- Mid dividers -->
-                <line x1="310" y1="64" x2="310" y2="444" class="m-divider"/>
-                <line x1="60" y1="254" x2="560" y2="254" class="m-divider"/>
-                <!-- Title -->
-                <text x="300" y="36" class="m-title" text-anchor="middle">Power × Interest</text>
-                <!-- Quadrant labels -->
-                <text x="72" y="84" class="m-quad">Keep satisfied</text>
-                <text x="548" y="84" class="m-quad" text-anchor="end">Manage closely</text>
-                <text x="72" y="436" class="m-quad">Monitor</text>
-                <text x="548" y="436" class="m-quad" text-anchor="end">Keep informed</text>
-                <!-- Axis labels -->
-                <text x="300" y="478" class="m-ax" text-anchor="middle">Interest →</text>
-                <text x="34" y="254" class="m-ax" text-anchor="middle" transform="rotate(-90 34 254)">Power →</text>
-                <!-- Stakeholders -->
-                <g>
-                  <circle cx="485" cy="102" r="18" class="m-halo"/>
-                  <circle cx="485" cy="102" r="10" class="m-dot"/>
-                  <text x="485" y="138" class="m-label" text-anchor="middle">Tax partners</text>
-                </g>
-                <g>
-                  <circle cx="498" cy="186" r="18" class="m-halo"/>
-                  <circle cx="498" cy="186" r="10" class="m-dot"/>
-                  <text x="481" y="190" class="m-label" text-anchor="end">PM / Lead</text>
-                </g>
-                <g>
-                  <circle cx="535" cy="246" r="18" class="m-halo"/>
-                  <circle cx="535" cy="246" r="10" class="m-dot"/>
-                  <text x="518" y="250" class="m-label" text-anchor="end">Tax &amp; Tech team</text>
-                </g>
-                <g>
-                  <circle cx="235" cy="132" r="18" class="m-halo"/>
-                  <circle cx="235" cy="132" r="10" class="m-dot"/>
-                  <text x="252" y="136" class="m-label">Risk / Governance</text>
-                </g>
-              </svg>
+              <img src="New%20designs%202026%20/Engagemnt%20detail%20view.png?v=50ef60a4"
+                   alt="Engagement detail view showing project information, risk status and the engagement team"
+                   class="cs-pin-img cs-pin-img-contain" />
             </div>
             <div class="cs-pin-frame cs-pin-frame-matrix">
-              <svg viewBox="0 0 600 520" xmlns="http://www.w3.org/2000/svg" class="cs-svg-matrix" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Decision matrix, governance constraint versus user need">
-                <!-- Quadrant fills -->
-                <rect x="60" y="64" width="250" height="190" class="m-fill-c"/>
-                <rect x="310" y="64" width="250" height="190" class="m-fill-b"/>
-                <rect x="60" y="254" width="250" height="190" class="m-fill-c"/>
-                <rect x="310" y="254" width="250" height="190" class="m-fill-a"/>
-                <!-- Plot border -->
-                <rect x="60" y="64" width="500" height="380" class="m-border"/>
-                <!-- Mid dividers -->
-                <line x1="310" y1="64" x2="310" y2="444" class="m-divider"/>
-                <line x1="60" y1="254" x2="560" y2="254" class="m-divider"/>
-                <!-- Title -->
-                <text x="300" y="36" class="m-title" text-anchor="middle">Governance × User need</text>
-                <!-- Quadrant labels -->
-                <text x="72" y="84" class="m-quad">Park / declined</text>
-                <text x="548" y="84" class="m-quad" text-anchor="end">Fight to ship</text>
-                <text x="72" y="436" class="m-quad">Backlog</text>
-                <text x="548" y="436" class="m-quad" text-anchor="end">Quick wins</text>
-                <!-- Axis labels -->
-                <text x="300" y="478" class="m-ax" text-anchor="middle">User need →</text>
-                <text x="34" y="254" class="m-ax" text-anchor="middle" transform="rotate(-90 34 254)">Governance →</text>
-                <!-- Decisions -->
-                <g>
-                  <circle cx="460" cy="121" r="18" class="m-halo"/>
-                  <circle cx="460" cy="121" r="10" class="m-dot"/>
-                  <text x="460" y="156" class="m-label" text-anchor="middle">Custom components</text>
-                </g>
-                <g>
-                  <circle cx="185" cy="102" r="18" class="m-halo"/>
-                  <circle cx="185" cy="102" r="10" class="m-dot"/>
-                  <text x="185" y="136" class="m-label" text-anchor="middle">Typography swap</text>
-                </g>
-                <g>
-                  <circle cx="435" cy="292" r="18" class="m-halo"/>
-                  <circle cx="435" cy="292" r="10" class="m-dot"/>
-                  <text x="418" y="296" class="m-label" text-anchor="end">Tool launcher</text>
-                </g>
-                <g>
-                  <circle cx="535" cy="360" r="18" class="m-halo"/>
-                  <circle cx="535" cy="360" r="10" class="m-dot"/>
-                  <text x="535" y="394" class="m-label" text-anchor="middle">Role-aware home</text>
-                </g>
-              </svg>
+              <div style="width: 100%; aspect-ratio: 1440 / 1120; overflow: hidden; border-radius: 1rem;">
+                <img src="New%20designs%202026%20/Client%20dashboard.png" alt="Client dashboard showing the Customise dashboard button, fees by partner and the client list" style="display: block; width: 100%; height: auto;" />
+              </div>
             </div>
-            <div class="cs-pin-frame cs-pin-frame-matrix">
-              <img src="Engagement detail page mockup.png?v=56a13e77"
-                   alt="PwC Bridge engagement detail page"
-                   class="cs-pin-img" />
+            <div class="cs-pin-frame cs-pin-frame-matrix cs-chart-comparison">
+              <figure><figcaption>Before</figcaption><img src="chart-before.png" alt="Earlier client performance chart with figures below the graph" /></figure>
+              <figure><figcaption>After</figcaption><img src="chart-after.png" alt="Revised client performance chart with prominent figures and a year-on-year comparison" /></figure>
             </div>
           </div>
         </div>
