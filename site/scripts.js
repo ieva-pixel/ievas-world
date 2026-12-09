@@ -12,7 +12,7 @@
 /* ─── 1. DATA ─────────────────────────────────────────────────────────── */
 const PROJECTS = [
   {
-    num: '01', total: '04',
+    num: '01',
     eyebrow: '2022 to 2025 · Lead UX/UI · PwC Switzerland',
     title:   'PwC Bridge',
     desc:    "Designing a custom workspace that gave PwC Switzerland's teams everything they needed in one easy-to-use place.",
@@ -22,7 +22,7 @@ const PROJECTS = [
     image:   'work/pwc-bridge/Risk management dashboard on an office laptop.png',
   },
   {
-    num: '02', total: '04',
+    num: '02',
     eyebrow: '2025 to 2026 · UX/UI · Personal',
     title:   'Hey Honey',
     desc:    'A mobile-first marketplace where people can discover local honey, buy directly from beekeepers, set up subscriptions and send gifts.',
@@ -32,7 +32,7 @@ const PROJECTS = [
     image:   'work/hey-honey/hero-meadow-hifi.png',
   },
   {
-    num: '03', total: '04',
+    num: '03',
     eyebrow: '2021 · UX/UI · Certifaction AG',
     title:   'Certifaction',
     desc:    'A three-month UX internship at Certifaction, a Swiss provider of secure, privacy-friendly eSignatures.',
@@ -42,7 +42,7 @@ const PROJECTS = [
     image:   'work/certifaction/hero-archive-landscape.png',
   },
   {
-    num: '04', total: '04',
+    num: '04', hidden: true,
     eyebrow: '2021 to 2026 · UX/UI · Personal',
     title:   'Share Your Bag',
     desc:    'Revisiting my first UX project five years later, with a product mindset. A peer-to-peer marketplace for designer handbag rentals.',
@@ -51,7 +51,7 @@ const PROJECTS = [
     href:    'work/share-your-bag/',
     image:   'work/share-your-bag/hero-card-landscape.png',
   },
-];
+].filter(project => !project.hidden);
 
 const CIRCLES = [
   { label: 'Listen and\ndefine',  variant: 'listen'   },
@@ -134,26 +134,17 @@ const PROCESS_SHAPES = {
   design: 'images/process/shape-circle2.webp',
 };
 
-// A distant, label-free view of the same shapes lives behind the statement.
-// As the next section approaches it grows into the process orbit.
+// Keep one set of balls on a shared layer through the statement and orbit.
 const statementScene = document.getElementById('statement');
 const processWrap = document.getElementById('process-wrap');
-const previewOrbs = [];
 const processEntryRadius = ORBIT_R * 1.35;
 let processApproach = 1;
+let previewEntrance = 1;
+let previewBackdrop = null;
 if (statementScene && processWrap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const backdrop = document.createElement('div');
+  previewBackdrop = backdrop;
   backdrop.className = 'statement-orbit-preview';
-  backdrop.style.setProperty('--preview-orb-size', `${CIRCLE_SIZE * 1.3}px`);
-  backdrop.setAttribute('aria-hidden', 'true');
-  CIRCLES.forEach((circle) => {
-    const img = document.createElement('img');
-    img.src = PROCESS_SHAPES[circle.variant];
-    img.alt = '';
-    if (circle.variant === 'build') img.className = 'statement-orbit-build';
-    backdrop.appendChild(img);
-    previewOrbs.push(img);
-  });
   document.body.appendChild(backdrop);
   document.body.classList.add('continuous-process-preview');
   const updatePreviewOrbs = () => {
@@ -165,17 +156,10 @@ if (statementScene && processWrap && !window.matchMedia('(prefers-reduced-motion
     document.documentElement.style.setProperty('--process-blend', eased);
     document.documentElement.style.setProperty('--statement-exit-opacity', 1 - Math.max(0, Math.min(1, (approach - 0.12) / 0.48)));
     document.documentElement.style.setProperty('--process-heading-opacity', Math.max(0, Math.min(1, (approach - 0.72) / 0.28)));
-    backdrop.style.visibility = statementTop <= 0 && processTop > 0 ? 'visible' : 'hidden';
+    backdrop.style.visibility = statementTop <= 0 && processWrap.getBoundingClientRect().bottom > 0 ? 'visible' : 'hidden';
     const entrance = Math.max(0, Math.min(1, -statementTop / (window.innerHeight * 0.45)));
-    backdrop.style.opacity = entrance * entrance * (3 - 2 * entrance);
-    const scale = 0.43 + eased * 0.57;
-    const radius = processEntryRadius * (0.78 + eased * 0.22);
-    previewOrbs.forEach((img, i) => {
-      const angle = (i / CIRCLES.length) * Math.PI * 2 - Math.PI / 2 - Math.PI * 0.6;
-      img.style.transform = `translate(${Math.cos(angle) * radius}px, ${Math.sin(angle) * radius}px) scale(${scale})`;
-      img.style.filter = `${i === 3 ? 'hue-rotate(185deg) ' : ''}blur(${(12 * (1 - eased)).toFixed(1)}px)`;
-      img.style.opacity = 0.4 + eased * 0.6;
-    });
+    previewEntrance = entrance * entrance * (3 - 2 * entrance);
+    backdrop.style.opacity = previewEntrance;
   };
   window.addEventListener('scroll', updatePreviewOrbs, { passive: true });
   window.addEventListener('resize', updatePreviewOrbs, { passive: true });
@@ -205,7 +189,7 @@ const circleEls = procOrbitStage ? CIRCLES.map((c) => {
   wrap.appendChild(orb);
   wrap.appendChild(label);
   slot.appendChild(wrap);
-  procOrbitStage.appendChild(slot);
+  (previewBackdrop || procOrbitStage).appendChild(slot);
   return slot;
 }) : [];
 
@@ -257,11 +241,15 @@ gsap.ticker.add(() => {
   if (lastOrbitProgress === orbitProxy.p && lastProcessApproach === processApproach) return;
   lastOrbitProgress = orbitProxy.p;
   lastProcessApproach = processApproach;
+  const easedApproach = processApproach * processApproach * (3 - 2 * processApproach);
+  const entering = previewBackdrop && processApproach < 1;
+  const radius = entering ? processEntryRadius * (0.78 + easedApproach * 0.22) : orbitState.radius;
+  const scale = entering ? 0.43 + easedApproach * 0.57 : 1;
   circleEls.forEach((el, i) => {
-    const a = (i / N) * Math.PI * 2 + orbitBaseAngle + orbitState.angleOffset;
-    el.style.transform = `translate(${(Math.cos(a) * orbitState.radius).toFixed(2)}px,${(Math.sin(a) * orbitState.radius).toFixed(2)}px)`;
-    el.style.opacity   = processApproach < 1 ? 0 : orbitState.alpha;
-    el.querySelector('.orb-content').style.opacity = Math.min(1, orbitProxy.p / (ENTRY_END * 0.65));
+    const a = (i / N) * Math.PI * 2 + (entering ? -Math.PI / 2 - Math.PI * 0.6 : orbitBaseAngle + orbitState.angleOffset);
+    el.style.transform = `translate(${(Math.cos(a) * radius).toFixed(2)}px,${(Math.sin(a) * radius).toFixed(2)}px) scale(${scale})`;
+    el.style.opacity = entering ? 0.4 + easedApproach * 0.6 : orbitState.alpha;
+    el.querySelector('.orb-content').style.opacity = entering ? 0 : Math.min(1, orbitProxy.p / (ENTRY_END * 0.65));
 
   });
 
@@ -277,7 +265,7 @@ window.addEventListener('load', () => {
     trigger:   '#process-wrap',
     start:     'top top',
     end:       'bottom bottom',
-    scrub:     2.0,
+    scrub:     0.65,
     animation: orbitScrollTl,
   });
 });

@@ -512,7 +512,7 @@ section { position: relative; }
   z-index: 3;
   pointer-events: none;
 }
-.statement-orbit-preview img {
+.statement-orbit-preview > img {
   position: absolute;
   width: var(--preview-orb-size);
   height: var(--preview-orb-size);
