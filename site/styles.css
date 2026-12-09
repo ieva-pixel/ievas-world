@@ -1276,11 +1276,13 @@ section { position: relative; }
 #process-wrap { background: #f5f5f2; }
 #process { background: radial-gradient(ellipse at 50% 50%, #e1eee5, #f5f5f2 72%); }
 .continuous-process-preview #process-wrap { background: transparent; }
-.continuous-process-preview #statement-wrap,
-.continuous-process-preview #process {
+.continuous-process-preview .statement-process-canvas {
+  display: flow-root;
   background: radial-gradient(ellipse at 18% 45%, rgba(215,218,246,.64), transparent 58%), radial-gradient(ellipse at 90% 60%, rgba(211,232,239,.6), transparent 58%), #f7f6f1;
   background-attachment: fixed;
 }
+.continuous-process-preview #statement-wrap,
+.continuous-process-preview #process { background: transparent; }
 .continuous-process-preview #statement { background: transparent; z-index: 4; }
 .continuous-process-preview .statement-text { opacity: var(--statement-exit-opacity, 1); }
 .continuous-process-preview #process::before {

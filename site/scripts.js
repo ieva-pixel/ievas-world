@@ -251,7 +251,12 @@ function updateOrbitFromProgress() {
 const orbitScrollTl = gsap.timeline({ paused: true })
   .to(orbitProxy, { p: 1, ease: 'none', onUpdate: updateOrbitFromProgress });
 
+let lastOrbitProgress = null;
+let lastProcessApproach = null;
 gsap.ticker.add(() => {
+  if (lastOrbitProgress === orbitProxy.p && lastProcessApproach === processApproach) return;
+  lastOrbitProgress = orbitProxy.p;
+  lastProcessApproach = processApproach;
   circleEls.forEach((el, i) => {
     const a = (i / N) * Math.PI * 2 + orbitBaseAngle + orbitState.angleOffset;
     el.style.transform = `translate(${(Math.cos(a) * orbitState.radius).toFixed(2)}px,${(Math.sin(a) * orbitState.radius).toFixed(2)}px)`;
@@ -471,10 +476,8 @@ function onPinnedScroll() {
     const _in = 1 - Math.pow(1 - delayedIn, 2);
     const scale  = (0.70 + _in * 0.30) * (1 - slideE * 0.08);
     const transY = (1 - _in) * 60 - slideE * 40;
-    const blur   = (1 - _in) * 20 + slideE * 14;
 
     stmtContent.style.opacity   = _in;
-    stmtContent.style.filter    = `blur(${blur.toFixed(1)}px)`;
     stmtContent.style.transform = `translateY(${transY.toFixed(1)}px) scale(${scale.toFixed(3)})`;
 
     stmtDecor.forEach(({ el, speed, baseY }) => {
@@ -532,7 +535,6 @@ function onAboutScroll() {
     const d    = clamp01((inP - 0.08) / 0.92);
     const ease = 1 - Math.pow(1 - d, 2);
     aboutContent.style.opacity   = ease;
-    aboutContent.style.filter    = `blur(${((1 - ease) * 10).toFixed(1)}px)`;
     aboutContent.style.transform = `translateY(${((1 - ease) * 28).toFixed(1)}px)`;
   }
 
@@ -582,7 +584,7 @@ function smoothScrollToY(targetY, duration) {
     // the destination. The previous in-out cubic felt sluggish at the start
     // (no perceived response to the click for the first ~200ms).
     const eased    = 1 - Math.pow(1 - t, 3);
-    window.scrollTo(0, startY + distance * eased);
+    window.scrollTo({ top: startY + distance * eased, behavior: 'instant' });
     if (t < 1) requestAnimationFrame(step);
     else workAutoScrolling = false;
   }
@@ -649,8 +651,8 @@ if (workNavItem && workPinWrap) {
 }
 
 // Init hidden states
-if (stmtContent) { stmtContent.style.opacity = '0'; stmtContent.style.filter = 'blur(10px)'; stmtContent.style.transform = 'translateY(30px) scale(1)'; }
-if (aboutContent) { aboutContent.style.cssText = 'opacity:0;filter:blur(10px);transform:translateY(28px);will-change:opacity,transform,filter;'; }
+if (stmtContent) { stmtContent.style.opacity = '0'; stmtContent.style.transform = 'translateY(30px) scale(1)'; }
+if (aboutContent) { aboutContent.style.cssText = 'opacity:0;transform:translateY(28px);will-change:opacity,transform;'; }
 stmtDecor.forEach(d => { d.el.style.opacity = '0'; });
 
 window.addEventListener('scroll', onScroll, { passive: true });
