@@ -29,7 +29,7 @@ const PROJECTS = [
     bg:      'linear-gradient(135deg,#1e2c0e 0%,#2c3d12 100%)',
     accent:  '#8FA96B',
     href:    'work/data-point-collector/',
-    image:   'work/data-point-collector/engagement-history.png',
+    image:   'work/data-point-collector/dpc-homepage.png',
   },
   {
     num: '03',
