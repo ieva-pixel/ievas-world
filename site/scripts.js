@@ -23,13 +23,13 @@ const PROJECTS = [
   },
   {
     num: '02',
-    eyebrow: '2025 to 2026 · UX/UI · Personal',
-    title:   'Hey Honey',
-    desc:    'A mobile-first marketplace where people can discover local honey, buy directly from beekeepers, set up subscriptions and send gifts.',
-    bg:      'linear-gradient(135deg,#2e2208 0%,#4a3810 100%)',
-    accent:  '#C8A84B',
-    href:    'work/hey-honey/',
-    image:   'work/hey-honey/hero-meadow-hifi.png',
+    eyebrow: 'UX/UI · PwC Switzerland',
+    title:   'Data Point Collector',
+    desc:    'Designing an internal workspace for document preparation, review and delivery.',
+    bg:      'linear-gradient(135deg,#1e2c0e 0%,#2c3d12 100%)',
+    accent:  '#8FA96B',
+    href:    'work/data-point-collector/',
+    image:   'work/data-point-collector/engagement-history.png',
   },
   {
     num: '03',
@@ -40,6 +40,16 @@ const PROJECTS = [
     accent:  '#6B8FA9',
     href:    'work/certifaction/',
     image:   'work/certifaction/hero-archive-landscape.png',
+  },
+  {
+    num: '04',
+    eyebrow: '2025 to 2026 · UX/UI · Personal',
+    title:   'Hey Honey',
+    desc:    'A mobile-first marketplace where people can discover local honey, buy directly from beekeepers, set up subscriptions and send gifts.',
+    bg:      'linear-gradient(135deg,#2e2208 0%,#4a3810 100%)',
+    accent:  '#C8A84B',
+    href:    'work/hey-honey/',
+    image:   'work/hey-honey/hero-meadow-hifi.png',
   },
   {
     num: '04', hidden: true,
@@ -749,6 +759,7 @@ function navigateWithTransition(href, label) {
 // Map of link slugs to readable labels for the overlay
 const TRANSITION_LABELS = {
   'work/pwc-bridge/':       'PwC Bridge',
+  'work/data-point-collector/': 'Data Point Collector',
   'work/hey-honey/':        'Hey Honey',
   'work/certifaction/':     'Certifaction',
   'work/share-your-bag/':   'Share Your Bag',
