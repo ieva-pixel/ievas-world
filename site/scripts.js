@@ -510,7 +510,14 @@ function onWorkScroll() {
   // Keep the first project still for a full viewport after the section pins.
   const hold = window.innerHeight * 0.9;
   const travel = Math.max(1, total * 0.75 - hold);
-  const position = clamp01((-rect.top - hold) / travel) * (workCardEls.length - 1);
+  const rawPosition = clamp01((-rect.top - hold) / travel) * (workCardEls.length - 1);
+  const current = Math.floor(rawPosition);
+  const fraction = rawPosition - current;
+  // Hold each project in place, then move to the next within the middle of
+  // the interval. The tracks share this position so images and text stay aligned.
+  const transition = clamp01((fraction - 0.32) / 0.36);
+  const eased = transition * transition * (3 - 2 * transition);
+  const position = Math.min(workCardEls.length - 1, current + eased);
   const activeIndex = Math.min(workCardEls.length - 1, Math.round(position));
   workCardEls.forEach((slide, index) => {
     const active = index === activeIndex;
@@ -670,7 +677,7 @@ function cancelProjectSnap() {
   window.addEventListener(type, cancelProjectSnap, { passive: true });
 });
 function scheduleProjectSnap() {
-  if (projectSnapFrame !== null || window.innerWidth <= 900 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (projectSnapFrame !== null || workAutoScrolling || window.innerWidth <= 900 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const deltaY = window.scrollY - projectSnapLastY;
   if (Math.abs(deltaY) > 0.1) projectSnapDirection = Math.sign(deltaY);
   projectSnapLastY = window.scrollY;

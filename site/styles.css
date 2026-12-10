@@ -1473,3 +1473,8 @@ section { position: relative; }
   .work-lane-picture { overflow: hidden; }
   .work-lane-picture:nth-child(3) img { transform: scale(1.2) translateX(6.5%); }
 }
+
+/* Fill each project image viewport so adjacent slides meet without a gap. */
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  .work-lane-picture img, .work-lane-picture:nth-child(3) img { object-fit: cover; }
+}
